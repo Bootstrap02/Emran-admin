@@ -1,4 +1,5 @@
 
+
 import React, { useState, useEffect, useMemo } from 'react';
 import useDataRefresh from '../Hooks/useDataRefresh';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -987,6 +988,7 @@ export const FindUser = () => {
 
   const [detailModalOpen, setDetailModalOpen] = useState(false);
   const [selectedDetailUser, setSelectedDetailUser] = useState(null);
+  const [sendingWelcome, setSendingWelcome] = useState(false);
 useEffect(() => {
     const admin = JSON.parse(localStorage.getItem("adminData"));
     const adminToken = JSON.parse(localStorage.getItem("adminToken"));
@@ -1042,6 +1044,25 @@ useEffect(() => {
     } catch (err) {
       console.error('Resend error:', err.response?.data || err.message);
       alert(err.response?.data?.message || 'Failed to resend email');
+    }
+  };
+
+  // Sends the "Welcome to EMRAN" email to the member that was searched for (asks first, and blocks double-clicks)
+  const sendWelcomeEmail = async (user) => {
+    if (!user?._id || sendingWelcome) return;
+    if (!window.confirm(`Send a welcome email to ${user.fullname || 'this member'} (${user.email || 'no email on file'})?`)) return;
+    setSendingWelcome(true);
+    try {
+      const response = await axios.post(
+        'https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin/sendwelcomeemail',
+        { id: user._id }
+      );
+      alert(response.data.message || 'Welcome email sent successfully!');
+    } catch (err) {
+      console.error('Welcome email error:', err.response?.data || err.message);
+      alert(err.response?.data?.message || 'Failed to send welcome email');
+    } finally {
+      setSendingWelcome(false);
     }
   };
 
@@ -1228,6 +1249,10 @@ useEffect(() => {
                   className="px-4 py-2 bg-[#E30613] text-white rounded-xl hover:bg-[#c20511] transition">
                   Send Payment Email
                 </button>
+                <button onClick={() => sendWelcomeEmail(selectedDetailUser)} disabled={sendingWelcome}
+                  className="px-4 py-2 bg-[#001F5B] text-white rounded-xl hover:bg-[#00133a] transition disabled:opacity-50 disabled:cursor-not-allowed">
+                  {sendingWelcome ? 'Sending...' : 'Send Welcome Email'}
+                </button>
                 <button onClick={() => navigate(`/useredit/${selectedDetailUser._id}`)}
                   className="px-8 py-4 bg-[#E30613] text-white rounded-xl hover:bg-[#c20511] transition">
                   Edit Profile
@@ -1242,6 +1267,10 @@ useEffect(() => {
                 <button onClick={() => resendPaymentEmail(selectedDetailUser)}
                   className="w-full sm:w-auto px-4 py-2 text-sm sm:text-base bg-[#E30613] text-white rounded-lg hover:bg-[#c20511] transition">
                   Send Payment Email
+                </button>
+                <button onClick={() => sendWelcomeEmail(selectedDetailUser)} disabled={sendingWelcome}
+                  className="w-full sm:w-auto px-4 py-2 text-sm sm:text-base bg-[#001F5B] text-white rounded-lg hover:bg-[#00133a] transition disabled:opacity-50 disabled:cursor-not-allowed">
+                  {sendingWelcome ? 'Sending...' : 'Send Welcome Email'}
                 </button>
                 <button onClick={() => navigate(`/useredit/${selectedDetailUser._id}`)}
                   className="w-full sm:w-auto px-4 py-2 text-sm sm:text-base bg-[#E30613] text-white rounded-lg hover:bg-[#c20511] transition">
