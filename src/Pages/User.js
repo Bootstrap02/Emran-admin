@@ -1,5 +1,6 @@
 
 
+
 import React, { useState, useEffect, useMemo } from 'react';
 import useDataRefresh from '../Hooks/useDataRefresh';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -10,6 +11,14 @@ import {
 import * as XLSX from 'xlsx';
 import axios from 'axios';
 import ReplyEmailModal from './ReplyEmailModal';
+
+// EMRAN rule: a member must be at least 45. Latest allowed date of birth = today minus 45 years.
+const MIN_MEMBER_AGE = 45;
+const maxDobDate = () => { const d = new Date(); return `${d.getFullYear() - MIN_MEMBER_AGE}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const dobTooYoung = (v) => !!v && v > maxDobDate();
+const MIN_AGE_MSG = `Date of birth is not valid: an EMRAN member must be at least ${MIN_MEMBER_AGE} years old.`;
+
+
 
 // ── Admin IDs authorized to view and edit the Account & Dues sections ───────
 // Only these admins can see and access the "Account" and "Dues" tabs
@@ -515,6 +524,11 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
       setActiveTab('basic');
       return;
     }
+    if (dobTooYoung(formData.dateOfBirth)) {
+      alert(MIN_AGE_MSG);
+      setActiveTab('basic');
+      return;
+    }
     if (!window.confirm('Save changes?')) return;
     try {
       const res = await axios.put('https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin/updateuser/', { id, ...formData, surname: String(formData.surname).trim(), isAdmin: true });
@@ -698,6 +712,7 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
                       name="dateOfBirth"
                       value={formData.dateOfBirth || ''}
                       onChange={handleChange}
+                      max={maxDobDate()}
                       className={inputCls}
                     />
                   </div>
