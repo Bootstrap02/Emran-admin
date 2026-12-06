@@ -28,7 +28,7 @@ export const Deleteaccount = () => {
     setLoading(true);
 
     try {
-      const response = await axios.delete('https://campusbuy-backend-nkmx.onrender.com/deleteaccount', { data: formData });
+      const response = await axios.delete('https://emran-backend.onrender.com/deleteaccount', { data: formData });
 
       if (response.status === 200) {
         alert('Account deleted successfully');

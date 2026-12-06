@@ -7,7 +7,7 @@ import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import { FiCheckCircle, FiXCircle, FiLoader, FiShield } from 'react-icons/fi';
 
-const API = 'https://campusbuy-backend-nkmx.onrender.com/mobilcreatepayment';
+const API = 'https://emran-backend.onrender.com/mobilcreatepayment';
 
 const TreasurerAction = () => {
   const { id }  = useParams();

@@ -9,7 +9,7 @@ import axios from 'axios';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 
-const API_BASE = 'https://campusbuy-backend-nkmx.onrender.com';
+const API_BASE = 'https://emran-backend.onrender.com';
 
 // Colour palette — cycles through for each unique admin
 const ADMIN_COLORS = [

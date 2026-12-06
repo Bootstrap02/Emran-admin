@@ -6,7 +6,7 @@ import { BigLoader } from "../Modals/Loaders";
 
 export const Callbackmodals = ({ closeCallback, openCallbacksent, openCallbacknotsent, closeCallbacksent , closeCallbacknotsent, closeSeller }) => {
   const navigate = useNavigate();
-  const CALLBACK_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/requestcallback';
+  const CALLBACK_API_KEY = 'https://emran-backend.onrender.com/requestcallback';
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
   const productState = JSON.parse(localStorage.getItem('fullproduct'));
   const [fullname, setFullname] = useState('');
@@ -16,7 +16,7 @@ export const Callbackmodals = ({ closeCallback, openCallbacksent, openCallbackno
 
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com', // Replace with your API base URL
+    baseURL: 'https://emran-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -126,12 +126,12 @@ export const Messagemodals = ({ closeMessage, openMessagesent, openMessagenotsen
 const [isButtonDisabled, setIsButtonDisabled] = useState(false); 
 const [buttonloading, setButtonloading] = useState(false);
 
-  const MESSAGE_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/createmessage';
+  const MESSAGE_API_KEY = 'https://emran-backend.onrender.com/createmessage';
 
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com',
+    baseURL: 'https://emran-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -221,12 +221,12 @@ export const Trendingmessagemodals = ({ closeMessage, openMessagesent, openMessa
 const [isButtonDisabled, setIsButtonDisabled] = useState(false); 
 const [buttonloading, setButtonloading] = useState(false);
 
-  const MESSAGE_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/createmessage';
+  const MESSAGE_API_KEY = 'https://emran-backend.onrender.com/createmessage';
 
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com',
+    baseURL: 'https://emran-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },

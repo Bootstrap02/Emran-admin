@@ -23,7 +23,7 @@ export const Sellerregistration = () => {
 
 
 
-  const REFER_USERS_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/createwebuser';
+  const REFER_USERS_API_KEY = 'https://emran-backend.onrender.com/createwebuser';
 
   const mainBG = {
     backgroundImage: '  url("https://res.cloudinary.com/dtthdh8tb/image/upload/v1728300443/Rectangle_242_k4pexq.png")   ',
@@ -145,7 +145,7 @@ export const Sellerregistration = () => {
     }
   };
 
-  const UPDATE_AVATAR_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/uploaduserimage';
+  const UPDATE_AVATAR_API_KEY = 'https://emran-backend.onrender.com/uploaduserimage';
   const createAccount = async (values, { setSubmitting }) => {
     try {
       openLoading();

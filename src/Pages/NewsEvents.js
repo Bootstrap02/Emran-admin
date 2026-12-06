@@ -9,7 +9,7 @@ import React, { useState, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
 
-const API_BASE = 'https://campusbuy-backend-nkmx.onrender.com';
+const API_BASE = 'https://emran-backend.onrender.com';
 
 const broadcastPush = async (title, body) => {
   try {

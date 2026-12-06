@@ -109,173 +109,173 @@ export const Mobile = [
     {
         title: 'Apartment',
         image: 'https://res.cloudinary.com/dtthdh8tb/image/upload/v1740073930/6879751_xbhcsd.png',
-        API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+        API:    'https://emran-backend.onrender.com/getproducts?',
     },
     
     {
         title: 'Cars',
         image: 'https://res.cloudinary.com/dtthdh8tb/image/upload/v1740073930/744465_mlwhnj.png',
-        API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+        API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
         title: 'Furnitures',
         image: 'https://res.cloudinary.com/dtthdh8tb/image/upload/v1740073930/10001869_zqxjus.png',
-        API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+        API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Watches",
     image: 'https://res.cloudinary.com/dtthdh8tb/image/upload/v1740073930/9098010_nlgbu5.png',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Games",
     image: 'https://res.cloudinary.com/dtthdh8tb/image/upload/v1740074864/5930147_bxnfab.png',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Generator",
     image: 'https://res.cloudinary.com/dtthdh8tb/image/upload/v1740073930/5673405_qknri5.png',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Tv",
     image: 'https://res.cloudinary.com/dtthdh8tb/image/upload/v1740073930/1170586_wgreti.png',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Electronics",
     image: 'https://res.cloudinary.com/dtthdh8tb/image/upload/v1740073930/1555401_wqnwya.png',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Beds",
     image: 'https://res.cloudinary.com/dtthdh8tb/image/upload/v1740073930/8948962_twhnq0.png',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Clothes",
     image: 'https://res.cloudinary.com/dtthdh8tb/image/upload/v1740073930/925072_pvzb2y.png',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Chairs",
     image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051052/Default/images_17_mvkpvl.jpg',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Plastics",
     image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051051/Default/images_16_e7oy8z.jpg',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Tables",
     image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051051/Default/images_15_cqw5p0.jpg',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Bags",
     image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051047/Default/images_14_supjso.jpg',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Hairs",
     image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051046/Default/images_13_xj6y67.jpg',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Attachments",
     image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051046/Default/images_12_x9cidd.jpg',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Wigs",
     image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051046/Default/images_13_xj6y67.jpg',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "handbag",
     image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051041/Default/images_10_pls42p.jpg',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Chains",
     image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051087/Default/P11212867-25-1_jvwq96.jpg',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Jewelries",
     image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051041/Default/images_9_a9xe0f.jpg',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Shoes",
     image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051040/Default/images_8_nj6pvl.jpg',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Footwears",
     image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051040/Default/images_7_qkyo4z.jpg',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Foods",
     image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051037/Default/images_6_kxz8vr.jpg',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Snacks",
     image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051033/Default/images_5_kwlqrm.jpg',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Cooker",
     image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051033/Default/images_4_t5icjj.jpg',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Cylinders",
     image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051034/Default/buy-cylinders_iu7zvf.png',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Textbooks",
     image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051033/Default/images_3_jasi0l.jpg',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Materials",
     image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051033/Default/images_2_suhp6k.jpg',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Tutorials",
     image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051032/Default/download_wlnhkb.jpg',
-    API:    'https://campusbuy-backend-nkmx.onrender.com/getproducts?',
+    API:    'https://emran-backend.onrender.com/getproducts?',
     },
 ];

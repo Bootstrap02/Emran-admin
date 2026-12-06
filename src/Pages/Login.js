@@ -21,15 +21,15 @@ const Login = () => {
 useEffect(() => {
     const fetchData = async () => {
       try {
-        const notifRes = await axios.get('https://campusbuy-backend-nkmx.onrender.com/mobilcreatenotifications');
+        const notifRes = await axios.get('https://emran-backend.onrender.com/mobilcreatenotifications');
         localStorage.setItem('notifications', JSON.stringify(notifRes.data.notifications));
-        const eventsRes = await axios.get('https://campusbuy-backend-nkmx.onrender.com/mobilcreatenewsevents');
+        const eventsRes = await axios.get('https://emran-backend.onrender.com/mobilcreatenewsevents');
         localStorage.setItem('newsevents', JSON.stringify(eventsRes.data.newsEvent));
-        const alertRes = await axios.get('https://campusbuy-backend-nkmx.onrender.com/mobilcreatealert');
+        const alertRes = await axios.get('https://emran-backend.onrender.com/mobilcreatealert');
         localStorage.setItem('alerts', JSON.stringify(alertRes.data.alerts));
-        const adminRes = await axios.get('https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin/admin');
+        const adminRes = await axios.get('https://emran-backend.onrender.com/mobilcreateadmin/admin');
         localStorage.setItem('admin', JSON.stringify(adminRes.data.admin));
-const usersRes = await axios.get('https://campusbuy-backend-nkmx.onrender.com/mobilcreateuser/getusers');
+const usersRes = await axios.get('https://emran-backend.onrender.com/mobilcreateuser/getusers');
         localStorage.setItem('users', JSON.stringify(usersRes.data.users));
       } catch (err) {
         console.error('Failed to fetch data:', err);
@@ -45,7 +45,7 @@ const usersRes = await axios.get('https://campusbuy-backend-nkmx.onrender.com/mo
 
     try {
       const res = await axios.post(
-        'https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin/login',
+        'https://emran-backend.onrender.com/mobilcreateadmin/login',
         formData
       );
 

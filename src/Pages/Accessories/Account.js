@@ -131,9 +131,9 @@ const avatar= {
     window.open('/yourreferrals', '_blank');
   }
 
-  const GET_ACCOUNT_API_KEY= 'https://campusbuy-backend-nkmx.onrender.com/getuser';  
-  const UPDATE_ACCOUNT_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/updateuser'
-  const UPDATE_AVATAR_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/uploaduserimage'
+  const GET_ACCOUNT_API_KEY= 'https://emran-backend.onrender.com/getuser';  
+  const UPDATE_ACCOUNT_API_KEY = 'https://emran-backend.onrender.com/updateuser'
+  const UPDATE_AVATAR_API_KEY = 'https://emran-backend.onrender.com/uploaduserimage'
 
   useEffect(() => {
     const getAccount = async () => {
@@ -160,7 +160,7 @@ const avatar= {
 
   // Create an Axios instance with default headers
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com', // Replace with your API base URL
+    baseURL: 'https://emran-backend.onrender.com', // Replace with your API base URL
     
   });
   

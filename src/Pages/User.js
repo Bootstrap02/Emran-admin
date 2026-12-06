@@ -114,7 +114,7 @@ export const AllUsers = () => {
   const handleDelete = async (id) => {
     if (!window.confirm('Delete this user permanently? This cannot be undone.')) return;
     try {
-      await axios.delete('https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin/deleteuser/', { data: { id } });
+      await axios.delete('https://emran-backend.onrender.com/mobilcreateadmin/deleteuser/', { data: { id } });
       setUsers(prev => {
         const updated = prev.filter(u => u._id !== id);
         localStorage.setItem('users', JSON.stringify(updated));
@@ -389,7 +389,7 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const res = await axios.get(`https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin/finduser/${id}`);
+        const res = await axios.get(`https://emran-backend.onrender.com/mobilcreateadmin/finduser/${id}`);
         setUserData(res.data.user || res.data);
       } catch (err) {
         setError('Failed to load user data');
@@ -490,7 +490,7 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
       const formDataImg = new FormData();
       formDataImg.append('images', selectedImage);
       const imgRes = await axios.put(
-        `https://campusbuy-backend-nkmx.onrender.com/mobilcreateuser/upload-fortune-image/${id}`,
+        `https://emran-backend.onrender.com/mobilcreateuser/upload-fortune-image/${id}`,
         formDataImg
       );
 
@@ -531,7 +531,7 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
     }
     if (!window.confirm('Save changes?')) return;
     try {
-      const res = await axios.put('https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin/updateuser/', { id, ...formData, surname: String(formData.surname).trim(), isAdmin: true });
+      const res = await axios.put('https://emran-backend.onrender.com/mobilcreateadmin/updateuser/', { id, ...formData, surname: String(formData.surname).trim(), isAdmin: true });
       // Keep the cached users list in sync so the lists show the new values immediately
       try {
         const saved = res.data?.user;
@@ -1016,7 +1016,7 @@ useEffect(() => {
     setLoading(true); setError(null); setResults([]);
     try {
       const res = await axios.get(
-        `https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin/findusername?type=${searchType}&query=${encodeURIComponent(searchQuery.trim())}`
+        `https://emran-backend.onrender.com/mobilcreateadmin/findusername?type=${searchType}&query=${encodeURIComponent(searchQuery.trim())}`
       );
       setResults(res.data.users || res.data || []);
     } catch (err) {
@@ -1029,7 +1029,7 @@ useEffect(() => {
   const handleDelete = async (id) => {
     if (!window.confirm('Delete this user permanently? This cannot be undone.')) return;
     try {
-      const url = 'https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin/deleteuser/';
+      const url = 'https://emran-backend.onrender.com/mobilcreateadmin/deleteuser/';
       await axios.delete(url, { data: { id } });
       setResults(prev => {
         const newUsers = prev.filter(u => u._id !== id);
@@ -1052,7 +1052,7 @@ useEffect(() => {
   const resendPaymentEmail = async (user) => {
     try {
       const response = await axios.post(
-        'https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin/resendpaymentemail',
+        'https://emran-backend.onrender.com/mobilcreateadmin/resendpaymentemail',
         { id: user._id }
       );
       alert(response.data.message || 'Email resent successfully!');
@@ -1069,7 +1069,7 @@ useEffect(() => {
     setSendingWelcome(true);
     try {
       const response = await axios.post(
-        'https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin/sendwelcomeemail',
+        'https://emran-backend.onrender.com/mobilcreateadmin/sendwelcomeemail',
         { id: user._id }
       );
       alert(response.data.message || 'Welcome email sent successfully!');
@@ -1327,7 +1327,7 @@ export const DuesStatus = () => {
       setLoading(true);
       try {
         const res = await axios.get(
-          `https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin/finduserdues`,
+          `https://emran-backend.onrender.com/mobilcreateadmin/finduserdues`,
           { params: { paid: duesStatus === 'paid', year: selectedYear } }
         );
         setFilteredUsers(res.data.users || []);

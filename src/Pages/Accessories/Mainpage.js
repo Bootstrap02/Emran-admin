@@ -144,17 +144,17 @@ const modals = {
   width: '50%,'
 }
 
-  const GET_WISHLIST_API_KEY= "https://campusbuy-backend-nkmx.onrender.com/getwishlist";  
-const GET_NOTIFICATIONS_API_KEY= "https://campusbuy-backend-nkmx.onrender.com/getnotification";
-const GET_MESSAGES_API_KEY= "https://campusbuy-backend-nkmx.onrender.com/getconversations";
-const GET_CALLBACK_API_KEY= "https://campusbuy-backend-nkmx.onrender.com/getcallback";
-const GET_YOURPRODUCTS_API_KEY= "https://campusbuy-backend-nkmx.onrender.com/getyourproduct";
-const GET_YOURREFERRALS_API_KEY= "https://campusbuy-backend-nkmx.onrender.com/getyourreferrals";
-const UPDATE_AVATAR_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/uploaduserimage';
-const DELETE_USER_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/deleteuser'
+  const GET_WISHLIST_API_KEY= "https://emran-backend.onrender.com/getwishlist";  
+const GET_NOTIFICATIONS_API_KEY= "https://emran-backend.onrender.com/getnotification";
+const GET_MESSAGES_API_KEY= "https://emran-backend.onrender.com/getconversations";
+const GET_CALLBACK_API_KEY= "https://emran-backend.onrender.com/getcallback";
+const GET_YOURPRODUCTS_API_KEY= "https://emran-backend.onrender.com/getyourproduct";
+const GET_YOURREFERRALS_API_KEY= "https://emran-backend.onrender.com/getyourreferrals";
+const UPDATE_AVATAR_API_KEY = 'https://emran-backend.onrender.com/uploaduserimage';
+const DELETE_USER_API_KEY = 'https://emran-backend.onrender.com/deleteuser'
 
 const axiosInstance = axios.create({
-  baseURL: 'https://campusbuy-backend-nkmx.onrender.com', // Replace with your API base URL
+  baseURL: 'https://emran-backend.onrender.com', // Replace with your API base URL
 });
 
 // Function to set JWT token in the headers

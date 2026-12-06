@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { FiEdit, FiTrash2, FiPlus, FiBell } from 'react-icons/fi';
 
-const API_BASE = 'https://campusbuy-backend-nkmx.onrender.com';
+const API_BASE = 'https://emran-backend.onrender.com';
 
 // Push notification broadcast — fires after every create/update
 // Route: POST /mobilcreatenotifications/push/send-all

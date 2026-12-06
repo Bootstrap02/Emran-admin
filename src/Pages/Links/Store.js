@@ -13,7 +13,7 @@ const Store = () => {
 const {id} = useParams();
 const navigate= useNavigate();
 const [storeOwner, setStoreOwner]= useState();
-const GET_STORE_API_KEY= "https://campusbuy-backend-nkmx.onrender.com/getmystore";
+const GET_STORE_API_KEY= "https://emran-backend.onrender.com/getmystore";
     useEffect(()=>{
         const Getstore= async ()=>{
         try{

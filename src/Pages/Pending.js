@@ -7,7 +7,7 @@ import useDataRefresh from '../Hooks/useDataRefresh';
 
 
 
-const API = 'https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin';
+const API = 'https://emran-backend.onrender.com/mobilcreateadmin';
 
 export const PendingSignups = () => {
   const [pendingUsers, setPendingUsers] = useState([]);
@@ -44,7 +44,7 @@ export const PendingSignups = () => {
   //   if (!window.confirm('Approve this signup?')) return;
 
   //   try {
-  //     await axios.put('https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin/approve', userId);
+  //     await axios.put('https://emran-backend.onrender.com/mobilcreateadmin/approve', userId);
   //     alert(`Approved user: ${userId.fullname}`); // Temporary feedback
 
   //     // Refresh list (in real app, remove approved user or refetch)
@@ -59,7 +59,7 @@ export const PendingSignups = () => {
   //   if (!window.confirm('Disapprove this signup?')) return;
 
   //   try {
-  //     await axios.put('https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin/disapprove', userId);
+  //     await axios.put('https://emran-backend.onrender.com/mobilcreateadmin/disapprove', userId);
   //     alert(`Disapproved user: ${userId.fullname}`);
 
   //     // Refresh list
@@ -74,7 +74,7 @@ export const PendingSignups = () => {
   //     console.log(userId)
   //     console.log(userId._id)
   //     const response = await axios.post(
-  //       'https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin/resendwelcomeemail',
+  //       'https://emran-backend.onrender.com/mobilcreateadmin/resendwelcomeemail',
   //       { userId}
   //     );
   //     alert(response.data.message || 'Welcome Email resent successfully!');

@@ -101,19 +101,19 @@ const Mobilesearch = ()=> {
      }
   }
 
-  const NEW_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&condition=new`;
-  const REFURBISHED_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&condition=refurbished`;
-  const USED_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&condition=used`;
-  const NEWEST_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=createdAt`;
-  const NEWEST_API_KEYS = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=${searchKeyword}&sort=createdAt`;
-  const OLDEST_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=-createdAt`;
-  const OLDEST_API_KEYS = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=${searchKeyword}&sort=-createdAt`;
-  const CHEAPEST_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=price`;
-  const CHEAPEST_API_KEYS = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=${searchKeyword}&sort=price`;
-  const MOST_EXPENSIVE_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=-price`;
-  const MOST_EXPENSIVE_API_KEYS = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=${searchKeyword}&sort=-price`;
-  const SEARCH_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${university}&search=${title}`;
-  const SEARCH_API_KEYS = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=${title}`;
+  const NEW_API_KEY = `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&condition=new`;
+  const REFURBISHED_API_KEY = `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&condition=refurbished`;
+  const USED_API_KEY = `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&condition=used`;
+  const NEWEST_API_KEY = `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=createdAt`;
+  const NEWEST_API_KEYS = `https://emran-backend.onrender.com/searchproducts?search=${searchKeyword}&sort=createdAt`;
+  const OLDEST_API_KEY = `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=-createdAt`;
+  const OLDEST_API_KEYS = `https://emran-backend.onrender.com/searchproducts?search=${searchKeyword}&sort=-createdAt`;
+  const CHEAPEST_API_KEY = `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=price`;
+  const CHEAPEST_API_KEYS = `https://emran-backend.onrender.com/searchproducts?search=${searchKeyword}&sort=price`;
+  const MOST_EXPENSIVE_API_KEY = `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=-price`;
+  const MOST_EXPENSIVE_API_KEYS = `https://emran-backend.onrender.com/searchproducts?search=${searchKeyword}&sort=-price`;
+  const SEARCH_API_KEY = `https://emran-backend.onrender.com/searchproducts?university=${university}&search=${title}`;
+  const SEARCH_API_KEYS = `https://emran-backend.onrender.com/searchproducts?search=${title}`;
 
 
   useEffect(() => {

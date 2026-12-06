@@ -15,8 +15,8 @@ const Productimages = ({ setActiveComponent }) => {
     const [loading, setLoading] = useState(false);
     const [viewProduct, setViewProduct] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
-    const CREATE_PRODUCT_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/createproduct';
-    const UPLOAD_IMAGES_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/uploadproductimage';
+    const CREATE_PRODUCT_API_KEY = 'https://emran-backend.onrender.com/createproduct';
+    const UPLOAD_IMAGES_API_KEY = 'https://emran-backend.onrender.com/uploadproductimage';
     const { id } = useParams();
     const productStore = useSelector((state) => state.createProduct.createProduct);
 
@@ -31,7 +31,7 @@ const Productimages = ({ setActiveComponent }) => {
     }, [productStore]);
 
     const axiosInstance = axios.create({
-        baseURL: 'https://campusbuy-backend-nkmx.onrender.com', // Replace with your API base URL
+        baseURL: 'https://emran-backend.onrender.com', // Replace with your API base URL
     });
     
     const setAuthToken = (token) => {

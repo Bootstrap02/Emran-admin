@@ -9,7 +9,7 @@ import useDataRefresh from '../Hooks/useDataRefresh';
 import { AUTHORIZED_ACCOUNT_DUES_ADMIN_IDS } from './User';
 
 
-const API = 'https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin';
+const API = 'https://emran-backend.onrender.com/mobilcreateadmin';
 
 export const ConfirmedPayments = () => {
   const [payments, setPayments] = useState([]);
@@ -17,8 +17,8 @@ export const ConfirmedPayments = () => {
   const [error, setError] = useState(null);
   const navigate = useNavigate();
 
-  // const approveCurrentPayment = 'https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin/approvepayment';
-  // const approveNextPayment = 'https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin/approvenextpayment';
+  // const approveCurrentPayment = 'https://emran-backend.onrender.com/mobilcreateadmin/approvepayment';
+  // const approveNextPayment = 'https://emran-backend.onrender.com/mobilcreateadmin/approvenextpayment';
 
   // Auth check
   useEffect(() => {
@@ -100,7 +100,7 @@ export const ConfirmedPayments = () => {
 
     try {
       const response = await axios.put(
-        'https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin/disapprovepayment',
+        'https://emran-backend.onrender.com/mobilcreateadmin/disapprovepayment',
         { userId: payment.userId }
       );
 

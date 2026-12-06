@@ -8,7 +8,7 @@ import axios from "axios";
 import { useParams } from "react-router-dom";
 import { FiLoader, FiXCircle, FiCheckCircle, FiBell, FiPlus, FiTrash2, FiUser } from 'react-icons/fi';
 
-const API_BASE  = 'https://campusbuy-backend-nkmx.onrender.com';
+const API_BASE  = 'https://emran-backend.onrender.com';
 const ELECT_API = `${API_BASE}/mobilcreateelection`;
 
 // ── Push broadcast ───────────────────────────────────────────────────────────

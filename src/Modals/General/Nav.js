@@ -22,7 +22,7 @@ const Unreadnotification = JSON.parse(localStorage.getItem('unreadnotification')
 
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com', // Replace with your API base URL
+    baseURL: 'https://emran-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -44,11 +44,11 @@ const Unreadnotification = JSON.parse(localStorage.getItem('unreadnotification')
   }  
   // Now, you can use axiosInstance for your requests with the token included in the headers
   
-const GET_WISHLIST_API_KEY= "https://campusbuy-backend-nkmx.onrender.com/getwishlist";  
-const GET_NOTIFICATIONS_API_KEY= "https://campusbuy-backend-nkmx.onrender.com/getnotification";
-const GET_MESSAGES_API_KEY= "https://campusbuy-backend-nkmx.onrender.com/getconversations";
-const GET_CALLBACK_API_KEY= "https://campusbuy-backend-nkmx.onrender.com/getcallback";
-const GET_YOURPRODUCTS_API_KEY= "https://campusbuy-backend-nkmx.onrender.com/getyourproduct";
+const GET_WISHLIST_API_KEY= "https://emran-backend.onrender.com/getwishlist";  
+const GET_NOTIFICATIONS_API_KEY= "https://emran-backend.onrender.com/getnotification";
+const GET_MESSAGES_API_KEY= "https://emran-backend.onrender.com/getconversations";
+const GET_CALLBACK_API_KEY= "https://emran-backend.onrender.com/getcallback";
+const GET_YOURPRODUCTS_API_KEY= "https://emran-backend.onrender.com/getyourproduct";
 
 
   const accountNavigate = async () => {

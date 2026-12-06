@@ -12,7 +12,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { FiX, FiSend, FiUser, FiMail, FiCheckCircle, FiXCircle, FiLoader } from 'react-icons/fi';
 
-const API = 'https://campusbuy-backend-nkmx.onrender.com';
+const API = 'https://emran-backend.onrender.com';
 
 const ReplyEmailModal = ({ user, isOpen, onClose, defaultSubject = '' }) => {
   const [subject, setSubject] = useState(defaultSubject);

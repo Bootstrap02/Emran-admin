@@ -45,8 +45,8 @@ export const Trendingproducts = () => {
     useEffect(() => {
       const fetchTrendingProducts = async () => {
         try {
-          const TRENDING_PRODUCTS_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/getproducts?university=${universities.value}&premiumServices=true`;
-          const ALL_TRENDING_PRODUCTS_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/getpremiumlatestproducts';
+          const TRENDING_PRODUCTS_API_KEY = `https://emran-backend.onrender.com/getproducts?university=${universities.value}&premiumServices=true`;
+          const ALL_TRENDING_PRODUCTS_API_KEY = 'https://emran-backend.onrender.com/getpremiumlatestproducts';
       
           const response = await axios.get(universities.value === "All Universities" ? ALL_TRENDING_PRODUCTS_API_KEY : TRENDING_PRODUCTS_API_KEY);
           
@@ -121,8 +121,8 @@ export const Latestproducts = () => {
     useEffect(() => {
       const fetchLatestProducts = async () => {
         try {
-          const LATEST_PRODUCTS_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/getlatestproducts?university=${universities.value}`;
-          const ALL_LATEST_PRODUCTS_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/getpremiumlatestproducts';
+          const LATEST_PRODUCTS_API_KEY = `https://emran-backend.onrender.com/getlatestproducts?university=${universities.value}`;
+          const ALL_LATEST_PRODUCTS_API_KEY = 'https://emran-backend.onrender.com/getpremiumlatestproducts';
       
           const response = await axios.get(universities.value === "All Universities" ? ALL_LATEST_PRODUCTS_API_KEY : LATEST_PRODUCTS_API_KEY);
           

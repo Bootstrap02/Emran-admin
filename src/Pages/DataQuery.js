@@ -8,7 +8,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 
-const API = 'https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin';
+const API = 'https://emran-backend.onrender.com/mobilcreateadmin';
 const THIS_YEAR = new Date().getFullYear();
 
 const STATUS_LABELS = {

@@ -189,7 +189,7 @@ export const Mobilenewproductpage = () => {
   const navigate = useNavigate();
   const {id, title} = useParams()
     const newProduct = JSON.parse(localStorage.getItem('newproduct'));
-  const GET_PRODUCT_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/getproduct/${id}`;
+  const GET_PRODUCT_API_KEY = `https://emran-backend.onrender.com/getproduct/${id}`;
 
   useEffect(() => {
     const Reload = async()=> {

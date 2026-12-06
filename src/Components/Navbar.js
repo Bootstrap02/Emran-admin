@@ -47,7 +47,7 @@ let university = JSON.parse(localStorage.getItem("universities"));
   }
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com', // Replace with your API base URL
+    baseURL: 'https://emran-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -74,7 +74,7 @@ useEffect(() => {
   const getApis = async () => {
     try {
       if (accessedToken && accessedToken.accessToken) {
-        const yourReferrals = await axiosInstance.get("https://campusbuy-backend-nkmx.onrender.com/getyourreferrals");
+        const yourReferrals = await axiosInstance.get("https://emran-backend.onrender.com/getyourreferrals");
         localStorage.setItem('referrals', JSON.stringify(yourReferrals.data));
       }
     } catch (error) {
@@ -141,7 +141,7 @@ useEffect(() => {
 }, [selectedOption]);
 useEffect(() => {
   const Getsearchinputs= async()=> {
-    const response = await axios.get("https://campusbuy-backend-nkmx.onrender.com/getsearchinputs");
+    const response = await axios.get("https://emran-backend.onrender.com/getsearchinputs");
       localStorage.setItem('searchinputs', JSON.stringify(response.data));
   }
   Getsearchinputs();
@@ -149,8 +149,8 @@ useEffect(() => {
 
 const trendingProducts = async () => {
   try {
-    const TRENDING_PRODUCTS_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/getproducts?university=${selectedOption.value}&premiumServices=true`;
-    const ALL_TRENDING_PRODUCTS_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/getpremiumlatestproducts';
+    const TRENDING_PRODUCTS_API_KEY = `https://emran-backend.onrender.com/getproducts?university=${selectedOption.value}&premiumServices=true`;
+    const ALL_TRENDING_PRODUCTS_API_KEY = 'https://emran-backend.onrender.com/getpremiumlatestproducts';
 
     const response = await axios.get(selectedOption.value === "All Universities" ? ALL_TRENDING_PRODUCTS_API_KEY : TRENDING_PRODUCTS_API_KEY);
     

@@ -54,7 +54,7 @@ export const Trendingproductscards = ({ openLoginError, closeLoginError, openLog
   };
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com',
+    baseURL: 'https://emran-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -85,7 +85,7 @@ export const Trendingproductscards = ({ openLoginError, closeLoginError, openLog
 
           const addWishlist = async (id) => {
             const accessedToken = JSON.parse(localStorage.getItem('userData'));
-            const WISHLIST_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/addwishlist';
+            const WISHLIST_API_KEY = 'https://emran-backend.onrender.com/addwishlist';
             if (!accessedToken) {
               setButtonloading(false)
               openLoginError();
@@ -202,7 +202,7 @@ export const Mobiletrendingproductscards = ({ openLoginError, closeLoginError, o
   };
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com',
+    baseURL: 'https://emran-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -234,7 +234,7 @@ export const Mobiletrendingproductscards = ({ openLoginError, closeLoginError, o
 
           const addWishlist = async (id) => {
             const accessedToken = JSON.parse(localStorage.getItem('userData'));
-            const WISHLIST_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/addwishlist';
+            const WISHLIST_API_KEY = 'https://emran-backend.onrender.com/addwishlist';
             if (!accessedToken) {
               setButtonloading(false)
               openLoginError();
@@ -333,7 +333,7 @@ export const Latestproductscards = ({ openLoginError, closeLoginError, openLogin
   };
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com',
+    baseURL: 'https://emran-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -363,7 +363,7 @@ export const Latestproductscards = ({ openLoginError, closeLoginError, openLogin
 
           const addWishlist = async (id) => {
             const accessedToken = JSON.parse(localStorage.getItem('userData'));
-            const WISHLIST_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/addwishlist';
+            const WISHLIST_API_KEY = 'https://emran-backend.onrender.com/addwishlist';
             if (!accessedToken) {
               setButtonloading(false)
               openLoginError();
@@ -480,7 +480,7 @@ export const Mobilelatestproductscards = ({ openLoginError, closeLoginError, ope
   };
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com',
+    baseURL: 'https://emran-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -509,7 +509,7 @@ export const Mobilelatestproductscards = ({ openLoginError, closeLoginError, ope
 
           const addWishlist = async (id) => {
             const accessedToken = JSON.parse(localStorage.getItem('userData'));
-            const WISHLIST_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/addwishlist';
+            const WISHLIST_API_KEY = 'https://emran-backend.onrender.com/addwishlist';
             if (!accessedToken) {
               setButtonloading(false)
               openLoginError();
@@ -584,7 +584,7 @@ export const Productcard = ({ slicedProducts, openLoginError, closeLoginError, o
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com', // Replace with your API base URL
+    baseURL: 'https://emran-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -624,7 +624,7 @@ export const Productcard = ({ slicedProducts, openLoginError, closeLoginError, o
 
       const addWishlist = async (id) => {
         const accessedToken = JSON.parse(localStorage.getItem('userData'));
-        const WISHLIST_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/addwishlist';
+        const WISHLIST_API_KEY = 'https://emran-backend.onrender.com/addwishlist';
         if (!accessedToken) {
           setButtonloading(false)
           openLoginError();
@@ -716,7 +716,7 @@ export const Mobileproductcard = ({ slicedProducts, openLoginError, closeLoginEr
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com', // Replace with your API base URL
+    baseURL: 'https://emran-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -756,7 +756,7 @@ export const Mobileproductcard = ({ slicedProducts, openLoginError, closeLoginEr
 
       const addWishlist = async (id) => {
         const accessedToken = JSON.parse(localStorage.getItem('userData'));
-        const WISHLIST_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/addwishlist';
+        const WISHLIST_API_KEY = 'https://emran-backend.onrender.com/addwishlist';
         if (!accessedToken) {
           setButtonloading(false)
           openLoginError();
@@ -831,13 +831,13 @@ export const Wishlistcards = () => {
   const wishlistCard = JSON.parse(localStorage.getItem('wishlistcard'));
   const navigate = useNavigate();
   const [buttonloading, setButtonloading] = useState('');
-  const WISHLIST_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/addwishlist';
-  const GET_WISHLIST_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getwishlist";
+  const WISHLIST_API_KEY = 'https://emran-backend.onrender.com/addwishlist';
+  const GET_WISHLIST_API_KEY = "https://emran-backend.onrender.com/getwishlist";
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
   const dispatch = useDispatch();
   const sendWishlist = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com', // Replace with your API base URL
+    baseURL: 'https://emran-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -940,13 +940,13 @@ export const Wishlistmobilecards = () => {
   const wishlistCard = JSON.parse(localStorage.getItem('wishlistcard'));
   const navigate = useNavigate();
   const [buttonloading, setButtonloading] = useState('');
-  const WISHLIST_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/addwishlist';
-  const GET_WISHLIST_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getwishlist";
+  const WISHLIST_API_KEY = 'https://emran-backend.onrender.com/addwishlist';
+  const GET_WISHLIST_API_KEY = "https://emran-backend.onrender.com/getwishlist";
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
   const dispatch = useDispatch();
   const sendWishlist = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com', // Replace with your API base URL
+    baseURL: 'https://emran-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -1057,7 +1057,7 @@ export const Yourproductscards = ({ products }) => {
   const sendYourProducts = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com',
+    baseURL: 'https://emran-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -1095,8 +1095,8 @@ export const Yourproductscards = ({ products }) => {
   if (products && products.length > 0) {
     return products.map((Product) => {
       const truncatedDescription = truncateDescription(Product.description, 15);
-      const DELETE_PRODUCT_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/deleteproduct/${Product._id}`;
-      const GET_YOURPRODUCTS_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getyourproduct";
+      const DELETE_PRODUCT_API_KEY = `https://emran-backend.onrender.com/deleteproduct/${Product._id}`;
+      const GET_YOURPRODUCTS_API_KEY = "https://emran-backend.onrender.com/getyourproduct";
 
       const moveForward = async () => {
         await localStorage.setItem('editproduct', JSON.stringify(Product));
@@ -1182,7 +1182,7 @@ export const Yourproductsmobilecards = ({ products }) => {
   const sendYourProducts = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com',
+    baseURL: 'https://emran-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -1220,8 +1220,8 @@ export const Yourproductsmobilecards = ({ products }) => {
   if (products && products.length > 0) {
     return products.map((Product) => {
       const truncatedDescription = truncateDescription(Product.description, 15);
-      const DELETE_PRODUCT_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/deleteproduct/${Product._id}`;
-      const GET_YOURPRODUCTS_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getyourproduct";
+      const DELETE_PRODUCT_API_KEY = `https://emran-backend.onrender.com/deleteproduct/${Product._id}`;
+      const GET_YOURPRODUCTS_API_KEY = "https://emran-backend.onrender.com/getyourproduct";
 
       const moveForward = async () => {
         await localStorage.setItem('editproduct', JSON.stringify(Product));
@@ -1316,7 +1316,7 @@ export const Conversations = ({ setChatRoom }) => {
   };
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com',
+    baseURL: 'https://emran-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -1366,9 +1366,9 @@ export const Conversations = ({ setChatRoom }) => {
 
       const truncatedDescription = truncateDescription(conversations?.conversation[0].message || '', 6);
       const formattedDate = formatDate(conversations?.createdAt || '');
-      const DELETE_CONVERSATION_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/deleteconversation/${conversations._id}`;
-      const READ_CONVERSATION_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/createreadmessages/${conversations._id}`;
-      const GET_CONVERSATIONS_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getconversations";
+      const DELETE_CONVERSATION_API_KEY = `https://emran-backend.onrender.com/deleteconversation/${conversations._id}`;
+      const READ_CONVERSATION_API_KEY = `https://emran-backend.onrender.com/createreadmessages/${conversations._id}`;
+      const GET_CONVERSATIONS_API_KEY = "https://emran-backend.onrender.com/getconversations";
 
       const moveForward = async (conversations) => {
         await setChatRoom(conversations);
@@ -1469,9 +1469,9 @@ export const Mystorecard = () => {
   const wishlistButton = { border: "1px solid #FEBD69", borderRadius: "5px" }
 
 
-  const WISHLIST_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/addwishlist';
+  const WISHLIST_API_KEY = 'https://emran-backend.onrender.com/addwishlist';
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com', // Replace with your API base URL
+    baseURL: 'https://emran-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -1578,9 +1578,9 @@ export const Mobilemystorecard = () => {
   const [buttonloading, setButtonloading] = useState('');
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
-  const WISHLIST_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/addwishlist';
+  const WISHLIST_API_KEY = 'https://emran-backend.onrender.com/addwishlist';
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com', // Replace with your API base URL
+    baseURL: 'https://emran-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -1704,9 +1704,9 @@ export const Sellerproductcard = ({ openLoginError, closeLoginError, openLoginMo
     ],
   };
 
-  const WISHLIST_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/addwishlist';
+  const WISHLIST_API_KEY = 'https://emran-backend.onrender.com/addwishlist';
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com',
+    baseURL: 'https://emran-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -1824,9 +1824,9 @@ export const Otherproductcard = ({ openLoginError, closeLoginError, openLoginMod
   const [buttonloading, setButtonloading] = useState('');
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
-  const WISHLIST_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/addwishlist';
+  const WISHLIST_API_KEY = 'https://emran-backend.onrender.com/addwishlist';
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com', // Replace with your API base URL
+    baseURL: 'https://emran-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -1867,7 +1867,7 @@ export const Otherproductcard = ({ openLoginError, closeLoginError, openLoginMod
 
       const addWishlist = async (id) => {
         const accessedToken = JSON.parse(localStorage.getItem('userData'));
-        const WISHLIST_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/addwishlist';
+        const WISHLIST_API_KEY = 'https://emran-backend.onrender.com/addwishlist';
         if (!accessedToken) {
           setButtonloading(false)
           openLoginError();
@@ -1965,9 +1965,9 @@ export const Mobileotherproductcard = ({ openLoginError, closeLoginError, openLo
   const [buttonloading, setButtonloading] = useState('');
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
-  const WISHLIST_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/addwishlist';
+  const WISHLIST_API_KEY = 'https://emran-backend.onrender.com/addwishlist';
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com', // Replace with your API base URL
+    baseURL: 'https://emran-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -2006,7 +2006,7 @@ export const Mobileotherproductcard = ({ openLoginError, closeLoginError, openLo
 
       const addWishlist = async (id) => {
         const accessedToken = JSON.parse(localStorage.getItem('userData'));
-        const WISHLIST_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/addwishlist';
+        const WISHLIST_API_KEY = 'https://emran-backend.onrender.com/addwishlist';
         if (!accessedToken) {
           setButtonloading(false)
           openLoginError();

@@ -20,7 +20,7 @@ const Contact = () => {
   const [sendMessageOrAds, setSendMessageOrAds] = useState(true);
   const [loading, setLoading] = useState(false); // Add loading state
   const [buttonLoading, setButtonLoading] = useState(false); // Add button loading state
-  const SEND_MESSAGE_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/contactus';
+  const SEND_MESSAGE_API_KEY = 'https://emran-backend.onrender.com/contactus';
     const [nav, setNav] = useState(false);
 
   const openLoading = () => {
@@ -57,7 +57,7 @@ const Contact = () => {
 
   const storedUserData = JSON.parse(localStorage.getItem('userData')); 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com', // Replace with your API base URL
+    baseURL: 'https://emran-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here

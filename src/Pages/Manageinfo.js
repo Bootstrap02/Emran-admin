@@ -21,7 +21,7 @@ export const AllNotifications = () => {
     if (!window.confirm('Are you sure you want to delete this notification? This cannot be undone.')) return;
 
     try {
-      await axios.delete(`https://campusbuy-backend-nkmx.onrender.com/mobilcreatenotifications/${id}`);
+      await axios.delete(`https://emran-backend.onrender.com/mobilcreatenotifications/${id}`);
       
       // Remove from local state
       await setNotifications(prev => prev.filter(n => n._id !== id));
@@ -50,7 +50,7 @@ export const AllNotifications = () => {
 
     try {
       const res = await axios.put(
-        `https://campusbuy-backend-nkmx.onrender.com/mobilcreatenotifications/${editItem._id}`,
+        `https://emran-backend.onrender.com/mobilcreatenotifications/${editItem._id}`,
         {
           title: editItem.title,
     content: editItem.content,
@@ -186,7 +186,7 @@ export const AllNotifications = () => {
 // it. The UI makes that explicit so it's not a surprise.
 
 
-const API_BASE = 'https://campusbuy-backend-nkmx.onrender.com';
+const API_BASE = 'https://emran-backend.onrender.com';
 const NEWS_API = `${API_BASE}/mobilcreatenewsevents`;
 const IMAGE_API = `${API_BASE}/mobilcreatenewseventsimage`;
 const MAX_IMAGES = 4;
@@ -559,7 +559,7 @@ const allAlerts= JSON.parse(localStorage.getItem("alerts"))
     if (!window.confirm('Delete this alert? This cannot be undone.')) return;
 
     try {
-      await axios.delete(`https://campusbuy-backend-nkmx.onrender.com/mobilcreatealert/${id}`);
+      await axios.delete(`https://emran-backend.onrender.com/mobilcreatealert/${id}`);
       
       // Remove from local state
       setAlerts(prev => prev.filter(a => a._id !== id));
@@ -588,7 +588,7 @@ const allAlerts= JSON.parse(localStorage.getItem("alerts"))
 
     try {
       const res = await axios.put(
-        `https://campusbuy-backend-nkmx.onrender.com/mobilcreatealert/${editItem._id}`,
+        `https://emran-backend.onrender.com/mobilcreatealert/${editItem._id}`,
         {
           title: editItem.title,
           content: editItem.content,

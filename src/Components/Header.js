@@ -43,7 +43,7 @@ const AdminHeader = () => {
   const handleManualRefresh = async () => {
     if (isRefreshing) return;
     setIsRefreshing(true);
-    const BASE = 'https://campusbuy-backend-nkmx.onrender.com';
+    const BASE = 'https://emran-backend.onrender.com';
     try {
       // Fire everything in parallel; one failing endpoint must not block the rest.
       const [notif, events, alerts, superAdmin, users] = await Promise.allSettled([

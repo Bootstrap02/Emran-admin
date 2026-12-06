@@ -7,8 +7,8 @@ import React, { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import { FiLoader, FiCheckCircle, FiXCircle, FiSearch, FiSend, FiGift } from 'react-icons/fi';
 
-const API      = 'https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin';
-const PAY_API  = 'https://campusbuy-backend-nkmx.onrender.com/mobilcreatepayment';
+const API      = 'https://emran-backend.onrender.com/mobilcreateadmin';
+const PAY_API  = 'https://emran-backend.onrender.com/mobilcreatepayment';
 
 const MILESTONE_BENEFITS = {
   70:  { amount: 50000,  label: '₦50,000'  },

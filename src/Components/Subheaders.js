@@ -73,7 +73,7 @@ export const Secondheader = () => {
 
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com', // Replace with your API base URL
+    baseURL: 'https://emran-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -95,17 +95,17 @@ export const Secondheader = () => {
   }
   // Now, you can use axiosInstance for your requests with the token included in the headers
 
-  const GET_WISHLIST_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getwishlist";
-  const GET_NOTIFICATIONS_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getnotification";
-  const GET_MESSAGES_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getconversations";
-  const GET_CALLBACK_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getcallback";
-  const GET_YOURPRODUCTS_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getyourproduct";
+  const GET_WISHLIST_API_KEY = "https://emran-backend.onrender.com/getwishlist";
+  const GET_NOTIFICATIONS_API_KEY = "https://emran-backend.onrender.com/getnotification";
+  const GET_MESSAGES_API_KEY = "https://emran-backend.onrender.com/getconversations";
+  const GET_CALLBACK_API_KEY = "https://emran-backend.onrender.com/getcallback";
+  const GET_YOURPRODUCTS_API_KEY = "https://emran-backend.onrender.com/getyourproduct";
 
   useEffect(() => {
     const getApis = async () => {
       try {
         if (accessedToken && accessedToken.accessToken) {
-          const yourReferrals = await axiosInstance.get("https://campusbuy-backend-nkmx.onrender.com/getyourreferrals");
+          const yourReferrals = await axiosInstance.get("https://emran-backend.onrender.com/getyourreferrals");
           localStorage.setItem('referrals', JSON.stringify(yourReferrals.data));
         }
       } catch (error) {
@@ -172,8 +172,8 @@ export const Secondheader = () => {
   };
   const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
   const moveForward = async () => {
-    const SEARCH_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-    const SEARCH_API_KEYS = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=${searchValue}`;
+    const SEARCH_API_KEY = `https://emran-backend.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+    const SEARCH_API_KEYS = `https://emran-backend.onrender.com/searchproducts?search=${searchValue}`;
 
     try {
       if (!searchValue) {
@@ -311,8 +311,8 @@ export const Secondheader = () => {
 
   const trendingProducts = async () => {
     try {
-      const TRENDING_PRODUCTS_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/getproducts?university=${selectedOption.value}&premiumServices=true`;
-      const ALL_TRENDING_PRODUCTS_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/getpremiumlatestproducts';
+      const TRENDING_PRODUCTS_API_KEY = `https://emran-backend.onrender.com/getproducts?university=${selectedOption.value}&premiumServices=true`;
+      const ALL_TRENDING_PRODUCTS_API_KEY = 'https://emran-backend.onrender.com/getpremiumlatestproducts';
 
       const response = await axios.get(selectedOption.value === "All Universities" ? ALL_TRENDING_PRODUCTS_API_KEY : TRENDING_PRODUCTS_API_KEY);
 
@@ -595,7 +595,7 @@ export const BlackSecondheader = () => {
   }
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com', // Replace with your API base URL
+    baseURL: 'https://emran-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -617,17 +617,17 @@ export const BlackSecondheader = () => {
   }
   // Now, you can use axiosInstance for your requests with the token included in the headers
 
-  const GET_WISHLIST_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getwishlist";
-  const GET_NOTIFICATIONS_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getnotification";
-  const GET_MESSAGES_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getconversations";
-  const GET_CALLBACK_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getcallback";
-  const GET_YOURPRODUCTS_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getyourproduct";
+  const GET_WISHLIST_API_KEY = "https://emran-backend.onrender.com/getwishlist";
+  const GET_NOTIFICATIONS_API_KEY = "https://emran-backend.onrender.com/getnotification";
+  const GET_MESSAGES_API_KEY = "https://emran-backend.onrender.com/getconversations";
+  const GET_CALLBACK_API_KEY = "https://emran-backend.onrender.com/getcallback";
+  const GET_YOURPRODUCTS_API_KEY = "https://emran-backend.onrender.com/getyourproduct";
 
   useEffect(() => {
     const getApis = async () => {
       try {
         if (accessedToken && accessedToken.accessToken) {
-          const yourReferrals = await axiosInstance.get("https://campusbuy-backend-nkmx.onrender.com/getyourreferrals");
+          const yourReferrals = await axiosInstance.get("https://emran-backend.onrender.com/getyourreferrals");
           localStorage.setItem('referrals', JSON.stringify(yourReferrals.data));
         }
       } catch (error) {
@@ -695,8 +695,8 @@ export const BlackSecondheader = () => {
 
   const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
   const moveForward = async () => {
-    const SEARCH_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-    const SEARCH_API_KEYS = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=${searchValue}`;
+    const SEARCH_API_KEY = `https://emran-backend.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+    const SEARCH_API_KEYS = `https://emran-backend.onrender.com/searchproducts?search=${searchValue}`;
     try {
       if (!searchValue) {
         navigate("#")
@@ -832,7 +832,7 @@ export const BlackSecondheader = () => {
 
   const trendingProducts = async () => {
     try {
-      const TRENDING_PRODUCTS_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/getproducts?university=${selectedOption.value}&premiumServices=true`;
+      const TRENDING_PRODUCTS_API_KEY = `https://emran-backend.onrender.com/getproducts?university=${selectedOption.value}&premiumServices=true`;
 
       const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
 
@@ -1093,7 +1093,7 @@ export const Miniheader = () => {
 
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com', // Replace with your API base URL
+    baseURL: 'https://emran-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -1164,13 +1164,13 @@ export const Minifooter = () => {
   const university = JSON.parse(localStorage.getItem('universities'));
 
   const API_KEY = [
-    { APARTMENTS_API_KEY: 'https://campusbuy-backend-nkmx.onrender.com/getproducts?category=Apartments' },
-    { PHONES_API_KEY: 'https://campusbuy-backend-nkmx.onrender.com/getproducts?category=Phones' },
-    { LAPTOPS_API_KEY: 'https://campusbuy-backend-nkmx.onrender.com/getproducts?category=Laptops' },
-    { BAGS_API_KEY: 'https://campusbuy-backend-nkmx.onrender.com/getproducts?category=Bags' },
-    { ACCESSORIES_API_KEY: 'https://campusbuy-backend-nkmx.onrender.com/getproducts?category=Accessories' },
-    { HAIRS_AND_WIGS_API_KEY: 'https://campusbuy-backend-nkmx.onrender.com/getproducts?category=Hairs and Wigs' },
-    { CLOTHES_API_KEY: 'https://campusbuy-backend-nkmx.onrender.com/getproducts?category=Clothes' },
+    { APARTMENTS_API_KEY: 'https://emran-backend.onrender.com/getproducts?category=Apartments' },
+    { PHONES_API_KEY: 'https://emran-backend.onrender.com/getproducts?category=Phones' },
+    { LAPTOPS_API_KEY: 'https://emran-backend.onrender.com/getproducts?category=Laptops' },
+    { BAGS_API_KEY: 'https://emran-backend.onrender.com/getproducts?category=Bags' },
+    { ACCESSORIES_API_KEY: 'https://emran-backend.onrender.com/getproducts?category=Accessories' },
+    { HAIRS_AND_WIGS_API_KEY: 'https://emran-backend.onrender.com/getproducts?category=Hairs and Wigs' },
+    { CLOTHES_API_KEY: 'https://emran-backend.onrender.com/getproducts?category=Clothes' },
   ]
 
   const dispatch = useDispatch()
@@ -1335,7 +1335,7 @@ export const Firstheader = () => {
 
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com', // Replace with your API base URL
+    baseURL: 'https://emran-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -1357,17 +1357,17 @@ export const Firstheader = () => {
   }
   // Now, you can use axiosInstance for your requests with the token included in the headers
 
-  const GET_WISHLIST_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getwishlist";
-  const GET_NOTIFICATIONS_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getnotification";
-  const GET_MESSAGES_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getconversations";
-  const GET_CALLBACK_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getcallback";
-  const GET_YOURPRODUCTS_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getyourproduct";
+  const GET_WISHLIST_API_KEY = "https://emran-backend.onrender.com/getwishlist";
+  const GET_NOTIFICATIONS_API_KEY = "https://emran-backend.onrender.com/getnotification";
+  const GET_MESSAGES_API_KEY = "https://emran-backend.onrender.com/getconversations";
+  const GET_CALLBACK_API_KEY = "https://emran-backend.onrender.com/getcallback";
+  const GET_YOURPRODUCTS_API_KEY = "https://emran-backend.onrender.com/getyourproduct";
 
   useEffect(() => {
     const getApis = async () => {
       try {
         if (accessedToken && accessedToken.accessToken) {
-          const yourReferrals = await axiosInstance.get("https://campusbuy-backend-nkmx.onrender.com/getyourreferrals");
+          const yourReferrals = await axiosInstance.get("https://emran-backend.onrender.com/getyourreferrals");
           localStorage.setItem('referrals', JSON.stringify(yourReferrals.data));
         }
       } catch (error) {
@@ -1389,8 +1389,8 @@ export const Firstheader = () => {
 
   const moveForward = async (e) => {
     e.preventDefault();
-    const SEARCH_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-    const SEARCH_API_KEYS = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=${searchValue}`;
+    const SEARCH_API_KEY = `https://emran-backend.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+    const SEARCH_API_KEYS = `https://emran-backend.onrender.com/searchproducts?search=${searchValue}`;
 
     try {
       if (!searchValue) {
@@ -1488,8 +1488,8 @@ export const Firstheader = () => {
 
   const trendingProducts = async () => {
     try {
-      const TRENDING_PRODUCTS_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/getproducts?university=${selectedOption.value}&premiumServices=true`;
-      const ALL_TRENDING_PRODUCTS_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/getpremiumlatestproducts';
+      const TRENDING_PRODUCTS_API_KEY = `https://emran-backend.onrender.com/getproducts?university=${selectedOption.value}&premiumServices=true`;
+      const ALL_TRENDING_PRODUCTS_API_KEY = 'https://emran-backend.onrender.com/getpremiumlatestproducts';
 
       const response = await axios.get(selectedOption.value === "All Universities" ? ALL_TRENDING_PRODUCTS_API_KEY : TRENDING_PRODUCTS_API_KEY);
 
@@ -1628,7 +1628,7 @@ export const Mobileheader = () => {
   }
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com', // Replace with your API base URL
+    baseURL: 'https://emran-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -1650,17 +1650,17 @@ export const Mobileheader = () => {
   }
   // Now, you can use axiosInstance for your requests with the token included in the headers
 
-  const GET_WISHLIST_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getwishlist";
-  const GET_NOTIFICATIONS_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getnotification";
-  const GET_MESSAGES_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getconversations";
-  const GET_CALLBACK_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getcallback";
-  const GET_YOURPRODUCTS_API_KEY = "https://campusbuy-backend-nkmx.onrender.com/getyourproduct";
+  const GET_WISHLIST_API_KEY = "https://emran-backend.onrender.com/getwishlist";
+  const GET_NOTIFICATIONS_API_KEY = "https://emran-backend.onrender.com/getnotification";
+  const GET_MESSAGES_API_KEY = "https://emran-backend.onrender.com/getconversations";
+  const GET_CALLBACK_API_KEY = "https://emran-backend.onrender.com/getcallback";
+  const GET_YOURPRODUCTS_API_KEY = "https://emran-backend.onrender.com/getyourproduct";
 
   useEffect(() => {
     const getApis = async () => {
       try {
         if (accessedToken && accessedToken.accessToken) {
-          const yourReferrals = await axiosInstance.get("https://campusbuy-backend-nkmx.onrender.com/getyourreferrals");
+          const yourReferrals = await axiosInstance.get("https://emran-backend.onrender.com/getyourreferrals");
           localStorage.setItem('referrals', JSON.stringify(yourReferrals.data));
         }
       } catch (error) {
@@ -1761,8 +1761,8 @@ export const Mobileheader = () => {
 
   const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
   const moveForward = async () => {
-    const SEARCH_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-    const SEARCH_API_KEYS = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=${searchValue}`;
+    const SEARCH_API_KEY = `https://emran-backend.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+    const SEARCH_API_KEYS = `https://emran-backend.onrender.com/searchproducts?search=${searchValue}`;
     try {
       if (!searchValue) {
         navigate("#")
@@ -1811,8 +1811,8 @@ export const Mobileheader = () => {
 
   const trendingProducts = async () => {
     try {
-      const TRENDING_PRODUCTS_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/getproducts?university=${selectedOption.value}&premiumServices=true`;
-      const ALL_TRENDING_PRODUCTS_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/getpremiumlatestproducts';
+      const TRENDING_PRODUCTS_API_KEY = `https://emran-backend.onrender.com/getproducts?university=${selectedOption.value}&premiumServices=true`;
+      const ALL_TRENDING_PRODUCTS_API_KEY = 'https://emran-backend.onrender.com/getpremiumlatestproducts';
 
       const response = await axios.get(selectedOption.value === "All Universities" ? ALL_TRENDING_PRODUCTS_API_KEY : TRENDING_PRODUCTS_API_KEY);
 

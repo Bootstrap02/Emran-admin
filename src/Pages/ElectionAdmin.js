@@ -13,7 +13,7 @@ import axios from 'axios';
 import { FiPlus, FiTrash2, FiCheckCircle, FiXCircle, FiLoader,
          FiBarChart2, FiUser, FiCalendar, FiAward, FiRefreshCw } from 'react-icons/fi';
 
-const API_BASE = 'https://campusbuy-backend-nkmx.onrender.com';
+const API_BASE = 'https://emran-backend.onrender.com';
 const API = `${API_BASE}/mobilcreateelection`;
 
 const NAVY = '#001F5B';

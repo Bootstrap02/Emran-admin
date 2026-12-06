@@ -15,8 +15,8 @@ const Callbacks = () => {
   const user = JSON.parse(localStorage.getItem('userData'));
   const Callback = JSON.parse(localStorage.getItem('callbackcard'));
 
-  const DELETE_CALLBACK_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/deletecallback';  
-  const GET_CALLBACK_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/getcallback'; 
+  const DELETE_CALLBACK_API_KEY = 'https://emran-backend.onrender.com/deletecallback';  
+  const GET_CALLBACK_API_KEY = 'https://emran-backend.onrender.com/getcallback'; 
 
   useEffect(()=> {
      localStorage.setItem("unreadcallback", JSON.stringify(false));
@@ -48,7 +48,7 @@ const Callbacks = () => {
     setNotdeleted(false)
   }
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com',
+    baseURL: 'https://emran-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
