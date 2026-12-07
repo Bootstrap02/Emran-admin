@@ -15,7 +15,7 @@ axios.interceptors.request.use((config) => {
   try {
     // Send the admin login token to our backend so protected actions (e.g. confirming payments)
     // can verify WHO is acting. Never sent to other sites.
-    if ((config.url || '').includes('campusbuy-backend')) {
+    if ((config.url || '').includes('emran-backend')) {
       const rawToken = localStorage.getItem('adminToken');
       const adminToken = rawToken ? JSON.parse(rawToken) : null;
       if (adminToken && !(config.headers && config.headers.Authorization)) {
