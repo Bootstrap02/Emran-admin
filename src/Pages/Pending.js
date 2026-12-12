@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { FiCheckCircle, FiXCircle, FiMessageSquare } from 'react-icons/fi';
 import axios from "axios";
 import useDataRefresh from '../Hooks/useDataRefresh';
+import { notify } from '../Utils/notify';
 
 
 
@@ -88,11 +89,11 @@ const handleApprove = async (user) => {
     try {
       // FIX: backend expects { userId } not the whole user object
       await axios.put(`${API}/approve`, { userId: user.userId || user._id });
-      alert(`Approved: ${user.fullname}`);
+      notify(`Approved: ${user.fullname}`);
       setPendingUsers(prev => prev.filter(u => (u.userId || u._id) !== (user.userId || user._id)));
     } catch (err) {
       console.error('Approve error:', err.response?.data || err.message);
-      alert(err.response?.data?.message || 'Failed to approve');
+      notify(err.response?.data?.message || 'Failed to approve');
     }
   };
 
@@ -101,11 +102,11 @@ const handleApprove = async (user) => {
     try {
       // FIX: backend expects { userId } not the whole user object
       await axios.put(`${API}/disapprove`, { userId: user.userId || user._id });
-      alert(`Disapproved: ${user.fullname}`);
+      notify(`Disapproved: ${user.fullname}`);
       setPendingUsers(prev => prev.filter(u => (u.userId || u._id) !== (user.userId || user._id)));
     } catch (err) {
       console.error('Disapprove error:', err.response?.data || err.message);
-      alert(err.response?.data?.message || 'Failed to disapprove');
+      notify(err.response?.data?.message || 'Failed to disapprove');
     }
   };
 
@@ -113,10 +114,10 @@ const handleApprove = async (user) => {
     try {
       // This sends the welcome instructions email (after signup approval)
       const response = await axios.post(`${API}/sendwelcomeemail`, { id: user.userId || user._id });
-      alert(response.data.message || 'welcome email resent successfully!');
+      notify(response.data.message || 'welcome email resent successfully!');
     } catch (err) {
       console.error('Resend welcome email error:', err.response?.data || err.message);
-      alert(err.response?.data?.message || 'Failed to resend welcome email');
+      notify(err.response?.data?.message || 'Failed to resend welcome email');
     }
   };
 
@@ -124,7 +125,7 @@ const handleApprove = async (user) => {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-2xl text-[#001F5B] animate-pulse">Loading pending signups...</div>
+        <div className="text-2xl text-navy animate-pulse">Loading pending signups...</div>
       </div>
     );
   }
@@ -142,7 +143,7 @@ const handleApprove = async (user) => {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-[#001F5B] mb-4">
+          <h1 className="text-4xl md:text-5xl font-extrabold text-navy mb-4">
             Pending Membership Requests
           </h1>
           <p className="text-xl text-gray-600">
@@ -154,7 +155,7 @@ const handleApprove = async (user) => {
         <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gradient-to-r from-[#001F5B] to-[#0A3D6B] text-white">
+              <thead className="bg-gradient-to-r from-navy to-navy-light text-white">
                 <tr>
                   <th className="px-6 py-5 text-left text-lg font-semibold">Full Name</th>
                   <th className="px-6 py-5 text-left text-lg font-semibold">Email</th>

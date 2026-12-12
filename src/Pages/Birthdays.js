@@ -113,7 +113,7 @@ const Birthdays = () => {
     <div className="max-w-5xl mx-auto py-8 px-4">
       {/* Page header */}
       <div className="mb-6">
-        <h1 className="text-3xl font-extrabold text-[#001F5B] mb-1">Birthdays</h1>
+        <h1 className="text-3xl font-extrabold text-navy mb-1">Birthdays</h1>
         <p className="text-gray-500 text-sm">Manage member birthday notifications and milestone reminders.</p>
       </div>
 
@@ -121,13 +121,13 @@ const Birthdays = () => {
       <div className="flex gap-0 mb-6 border-b border-gray-200">
         <button onClick={() => setTab('birthdays')}
           className={`pb-3 px-5 text-sm font-bold border-b-2 transition ${
-            tab === 'birthdays' ? 'border-[#E30613] text-[#E30613]' : 'border-transparent text-gray-500 hover:text-[#001F5B]'
+            tab === 'birthdays' ? 'border-brand text-brand' : 'border-transparent text-gray-500 hover:text-navy'
           }`}>
           🎂 Birthday List
         </button>
         <button onClick={() => setTab('milestone')}
           className={`pb-3 px-5 text-sm font-bold border-b-2 transition ${
-            tab === 'milestone' ? 'border-[#E30613] text-[#E30613]' : 'border-transparent text-gray-500 hover:text-[#001F5B]'
+            tab === 'milestone' ? 'border-brand text-brand' : 'border-transparent text-gray-500 hover:text-navy'
           }`}>
           🎁 Milestone Reminder (4-Day)
         </button>
@@ -138,7 +138,7 @@ const Birthdays = () => {
         <div>
           {/* Send button card */}
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
-            <h2 className="text-lg font-bold text-[#001F5B] mb-1">Check & Send Birthday Emails</h2>
+            <h2 className="text-lg font-bold text-navy mb-1">Check & Send Birthday Emails</h2>
             <p className="text-sm text-gray-500 mb-4">
               Sends Happy Birthday emails to all members celebrating today.
               Milestone birthdays (70, 80, 90, 100) are also CC'd to emranannuitants@gmail.com.
@@ -161,9 +161,9 @@ const Birthdays = () => {
           {/* Today's birthday cards */}
           {todayBirthdays.length > 0 && (
             <div className="mb-6">
-              <h2 className="text-lg font-bold text-[#001F5B] mb-3 flex items-center gap-2">
+              <h2 className="text-lg font-bold text-navy mb-3 flex items-center gap-2">
                 🎂 Today's Birthdays
-                <span className="text-xs bg-[#E30613] text-white px-2 py-0.5 rounded-full font-bold">
+                <span className="text-xs bg-brand text-white px-2 py-0.5 rounded-full font-bold">
                   {todayBirthdays.length}
                 </span>
               </h2>
@@ -174,14 +174,14 @@ const Birthdays = () => {
                   return (
                     <div key={i}
                       className={`bg-white rounded-2xl p-5 shadow border-2 ${
-                        isMilestone ? 'border-[#E30613]' : 'border-[#001F5B]/20'
+                        isMilestone ? 'border-brand' : 'border-navy/20'
                       }`}>
                       <div className="flex items-center gap-3 mb-3">
-                        <div className="w-10 h-10 rounded-full bg-[#001F5B] text-white flex items-center justify-center font-bold text-base flex-shrink-0">
+                        <div className="w-10 h-10 rounded-full bg-navy text-white flex items-center justify-center font-bold text-base flex-shrink-0">
                           {b.fullname?.charAt(0)}
                         </div>
                         <div className="min-w-0">
-                          <p className="font-bold text-[#001F5B] text-sm truncate">{b.fullname}</p>
+                          <p className="font-bold text-navy text-sm truncate">{b.fullname}</p>
                           <p className="text-xs text-gray-400 truncate">{b.email}</p>
                         </div>
                       </div>
@@ -192,7 +192,7 @@ const Birthdays = () => {
                             <span className="text-xs font-bold text-gray-500">{age} yrs</span>
                           )}
                           {isMilestone && (
-                            <span className="text-xs bg-[#E30613] text-white px-2 py-0.5 rounded-full font-bold">
+                            <span className="text-xs bg-brand text-white px-2 py-0.5 rounded-full font-bold">
                               MILESTONE
                             </span>
                           )}
@@ -212,7 +212,7 @@ const Birthdays = () => {
 
           {/* Upcoming birthdays table */}
           <div>
-            <h2 className="text-lg font-bold text-[#001F5B] mb-3">
+            <h2 className="text-lg font-bold text-navy mb-3">
               Upcoming Birthdays
               {!loadingList && (
                 <span className="text-xs text-gray-400 font-normal ml-2">
@@ -228,7 +228,7 @@ const Birthdays = () => {
             )}
 
             {loadingList ? (
-              <div className="text-center py-12 text-[#001F5B] animate-pulse">Loading birthday list...</div>
+              <div className="text-center py-12 text-navy animate-pulse">Loading birthday list...</div>
             ) : upcomingBirthdays.length === 0 ? (
               <div className="bg-white rounded-2xl shadow p-10 text-center text-gray-400">
                 No upcoming birthdays found.
@@ -238,7 +238,7 @@ const Birthdays = () => {
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="bg-[#001F5B] text-white">
+                      <tr className="bg-navy text-white">
                         {['Name','Email','Birthday','Age','Days Away'].map(h => (
                           <th key={h} className="px-4 py-3 text-left text-xs font-bold whitespace-nowrap">{h}</th>
                         ))}
@@ -255,10 +255,10 @@ const Birthdays = () => {
                             className={`border-b border-gray-50 ${
                               isMilestone ? 'bg-red-50' : i % 2 === 0 ? 'bg-white' : 'bg-gray-50'
                             }`}>
-                            <td className="px-4 py-3 font-semibold text-[#001F5B]">
+                            <td className="px-4 py-3 font-semibold text-navy">
                               {b.fullname}
                               {isMilestone && (
-                                <span className="ml-2 text-xs bg-[#E30613] text-white px-1.5 py-0.5 rounded-full font-bold">
+                                <span className="ml-2 text-xs bg-brand text-white px-1.5 py-0.5 rounded-full font-bold">
                                   {nextAge}
                                 </span>
                               )}
@@ -269,7 +269,7 @@ const Birthdays = () => {
                             <td className="px-4 py-3">
                               {days !== null ? (
                                 <span className={`font-bold ${
-                                  days === 0 ? 'text-[#E30613]' :
+                                  days === 0 ? 'text-brand' :
                                   days <= 7  ? 'text-amber-600' : 'text-gray-600'
                                 }`}>
                                   {days === 0 ? 'Today!' : `${days} day${days !== 1 ? 's' : ''}`}
@@ -292,13 +292,13 @@ const Birthdays = () => {
       {tab === 'milestone' && (
         <>
         <div className="bg-white rounded-2xl shadow-lg p-8 mb-6">
-          <h2 className="text-xl font-bold text-[#001F5B] mb-2">4-Day Milestone Birthday Reminder</h2>
+          <h2 className="text-xl font-bold text-navy mb-2">4-Day Milestone Birthday Reminder</h2>
           <p className="text-sm text-gray-500 mb-2">
             Scans all members for milestone birthdays (70, 80, 90, 100) occurring exactly{' '}
             <strong>4 days from today</strong>. Sends an advance notice to Mrs. Beatrice Athekame,
             CC'd to emranannuitants@gmail.com and fxudegbu@gmail.com.
           </p>
-          <div className="bg-[#001F5B]/5 border border-[#001F5B]/20 rounded-xl px-4 py-3 text-xs text-[#001F5B] mb-6">
+          <div className="bg-navy/5 border border-navy/20 rounded-xl px-4 py-3 text-xs text-navy mb-6">
             This runs automatically at 8 AM every day via cron job. Use this button to trigger it manually.
           </div>
 
@@ -330,14 +330,14 @@ const Birthdays = () => {
 
           <div className="mt-6 pt-5 border-t border-gray-100">
             <p className="text-xs font-bold text-gray-400 uppercase tracking-wide mb-1">Cron Schedule</p>
-            <p className="text-sm font-semibold text-[#001F5B]">Every day at 8:00 AM — Africa/Lagos timezone</p>
+            <p className="text-sm font-semibold text-navy">Every day at 8:00 AM — Africa/Lagos timezone</p>
           </div>
         </div>
 
         {/* Milestone list — full width, same look as the Upcoming Birthdays table */}
         <div>
           <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
-            <h2 className="text-lg font-bold text-[#001F5B]">
+            <h2 className="text-lg font-bold text-navy">
               Upcoming Milestone Birthdays
               {!loadingList && (
                 <span className="text-xs text-gray-400 font-normal ml-2">
@@ -346,7 +346,7 @@ const Birthdays = () => {
               )}
             </h2>
             <button onClick={() => navigate('/milestonesbirthdays')}
-              className="text-xs font-bold text-[#E30613] hover:underline">
+              className="text-xs font-bold text-brand hover:underline">
               Open Milestone Payments →
             </button>
           </div>
@@ -356,7 +356,7 @@ const Birthdays = () => {
           )}
 
           {loadingList ? (
-            <div className="text-center py-12 text-[#001F5B] animate-pulse">Loading milestone birthdays...</div>
+            <div className="text-center py-12 text-navy animate-pulse">Loading milestone birthdays...</div>
           ) : milestoneList.length === 0 ? (
             <div className="bg-white rounded-2xl shadow p-10 text-center text-gray-400">
               No milestone birthdays in the next {MILESTONE_WINDOW_DAYS} days.
@@ -366,7 +366,7 @@ const Birthdays = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="bg-[#001F5B] text-white">
+                    <tr className="bg-navy text-white">
                       {['Name','Email','Birthday','Turns','Days Away'].map(h => (
                         <th key={h} className="px-4 py-3 text-left text-xs font-bold whitespace-nowrap">{h}</th>
                       ))}
@@ -376,17 +376,17 @@ const Birthdays = () => {
                     {milestoneList.map((m, i) => (
                       <tr key={`${m._id || m.email}-${i}`}
                         className={`border-b border-gray-50 ${m.diff === 0 ? 'bg-red-50' : i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}`}>
-                        <td className="px-4 py-3 font-semibold text-[#001F5B]">{m.fullname}</td>
+                        <td className="px-4 py-3 font-semibold text-navy">{m.fullname}</td>
                         <td className="px-4 py-3 text-gray-500 text-xs">{m.email}</td>
                         <td className="px-4 py-3 text-gray-700 whitespace-nowrap">
                           {m.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
                         </td>
                         <td className="px-4 py-3">
-                          <span className="text-xs bg-[#E30613] text-white px-2 py-0.5 rounded-full font-bold">{m.milestoneAge}</span>
+                          <span className="text-xs bg-brand text-white px-2 py-0.5 rounded-full font-bold">{m.milestoneAge}</span>
                         </td>
                         <td className="px-4 py-3 font-bold text-sm whitespace-nowrap">
                           {m.diff === 0
-                            ? <span className="text-[#E30613]">Today!</span>
+                            ? <span className="text-brand">Today!</span>
                             : <span className={m.diff <= 7 ? 'text-amber-600' : 'text-gray-600'}>in {m.diff} day{m.diff !== 1 ? 's' : ''}</span>}
                         </td>
                       </tr>

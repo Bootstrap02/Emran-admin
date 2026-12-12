@@ -179,19 +179,19 @@ const AdminActivityLogs = () => {
         {/* Header */}
         <div className="flex items-center justify-between flex-wrap gap-4 mb-6">
           <div>
-            <h1 className="text-3xl font-extrabold text-[#001F5B]">Admin Activity Logs</h1>
+            <h1 className="text-3xl font-extrabold text-navy">Admin Activity Logs</h1>
             <p className="text-gray-500 text-sm mt-1">
               All admin actions across the portal — colour-coded by administrator
             </p>
           </div>
           <div className="flex gap-3 flex-wrap">
             <button onClick={handleLoadAll} disabled={loading}
-              className="px-6 py-3 bg-[#E30613] text-white rounded-xl font-bold text-sm hover:bg-[#c20511] transition disabled:opacity-60">
+              className="px-6 py-3 bg-brand text-white rounded-xl font-bold text-sm hover:bg-brand-dark transition disabled:opacity-60">
               {loading ? 'Loading...' : 'Load All Admins\' Logs'}
             </button>
             {logs.length > 0 && (
               <button onClick={downloadPdf}
-                className="px-6 py-3 bg-[#001F5B] text-white rounded-xl font-bold text-sm hover:bg-[#0A3D6B] transition">
+                className="px-6 py-3 bg-navy text-white rounded-xl font-bold text-sm hover:bg-navy-light transition">
                 Download PDF
               </button>
             )}
@@ -206,14 +206,14 @@ const AdminActivityLogs = () => {
               Start Date
             </label>
             <input type="date" value={startDate} onChange={e => setStartDate(e.target.value)}
-              className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-[#001F5B] focus:outline-none" />
+              className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-navy focus:outline-none" />
           </div>
           <div>
             <label className="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide">
               End Date
             </label>
             <input type="date" value={endDate} onChange={e => setEndDate(e.target.value)}
-              className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-[#001F5B] focus:outline-none" />
+              className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-navy focus:outline-none" />
           </div>
           <div>
             <label className="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide">
@@ -221,7 +221,7 @@ const AdminActivityLogs = () => {
             </label>
             {uniqueAdmins.length > 0 ? (
               <select value={filterAdmin} onChange={e => setFilterAdmin(e.target.value)}
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-[#001F5B] focus:outline-none">
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-navy focus:outline-none">
                 <option value="">All Admins</option>
                 {uniqueAdmins.map(a => (
                   <option key={a.id} value={a.id}>{a.name}</option>
@@ -230,12 +230,12 @@ const AdminActivityLogs = () => {
             ) : (
               <input value={filterAdmin} onChange={e => setFilterAdmin(e.target.value)}
                 placeholder="Paste Admin ID to filter"
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-[#001F5B] focus:outline-none" />
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-navy focus:outline-none" />
             )}
           </div>
           <div className="flex gap-3">
             <button type="submit" disabled={loading}
-              className="flex-1 py-3 bg-[#E30613] text-white rounded-xl font-bold text-sm hover:bg-[#c20511] transition disabled:opacity-60">
+              className="flex-1 py-3 bg-brand text-white rounded-xl font-bold text-sm hover:bg-brand-dark transition disabled:opacity-60">
               {loading ? 'Loading...' : 'Search'}
             </button>
             <button type="button" onClick={clearFilters}
@@ -329,7 +329,7 @@ const AdminActivityLogs = () => {
         {logs.length === 0 && !error && !loading && (
           <div className="bg-white rounded-2xl shadow p-16 text-center">
             <div className="text-6xl mb-4">📋</div>
-            <h3 className="text-xl font-bold text-[#001F5B] mb-2">No logs loaded yet</h3>
+            <h3 className="text-xl font-bold text-navy mb-2">No logs loaded yet</h3>
             <p className="text-gray-500">Click “Load All Admins’ Logs”, or pick filters and click Search.</p>
           </div>
         )}

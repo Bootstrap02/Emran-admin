@@ -54,23 +54,23 @@ const RequestFunds = () => {
     } finally { setLoading(false); }
   };
 
-  const inputCls = 'w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-[#001F5B] focus:outline-none transition';
+  const inputCls = 'w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-navy focus:outline-none transition';
 
   return (
     <div className="max-w-3xl mx-auto py-8 px-4">
       <div className="mb-8">
-        <h1 className="text-3xl font-extrabold text-[#001F5B] mb-1">Request Funds</h1>
+        <h1 className="text-3xl font-extrabold text-navy mb-1">Request Funds</h1>
         <p className="text-gray-500 text-sm">Complete the form below. Your request will be sent to the President for approval.</p>
       </div>
 
       {/* Requester info card */}
       {admin && admin.fullname && (
-        <div className="bg-[#001F5B]/5 border border-[#001F5B]/20 rounded-2xl p-5 mb-6 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-full bg-[#001F5B] text-white flex items-center justify-center font-bold text-lg flex-shrink-0">
+        <div className="bg-navy/5 border border-navy/20 rounded-2xl p-5 mb-6 flex items-center gap-4">
+          <div className="w-12 h-12 rounded-full bg-navy text-white flex items-center justify-center font-bold text-lg flex-shrink-0">
             {admin.fullname.charAt(0).toUpperCase()}
           </div>
           <div>
-            <p className="font-bold text-[#001F5B]">{admin.fullname}</p>
+            <p className="font-bold text-navy">{admin.fullname}</p>
             <p className="text-sm text-gray-500">{admin.email} · {admin.role || 'Admin'}</p>
             <p className="text-xs text-gray-400 mt-0.5">Your details will be automatically attached to this request</p>
           </div>
@@ -115,7 +115,7 @@ const RequestFunds = () => {
         </div>
 
         <div className="border-t pt-5">
-          <h3 className="text-sm font-bold text-[#001F5B] uppercase tracking-wide mb-4">Beneficiary Details</h3>
+          <h3 className="text-sm font-bold text-navy uppercase tracking-wide mb-4">Beneficiary Details</h3>
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-1.5">
@@ -151,7 +151,7 @@ const RequestFunds = () => {
         </div>
 
         <div className="border-t pt-5">
-          <h3 className="text-sm font-bold text-[#001F5B] uppercase tracking-wide mb-3">Financial Standing Confirmation</h3>
+          <h3 className="text-sm font-bold text-navy uppercase tracking-wide mb-3">Financial Standing Confirmation</h3>
           <p className="text-xs text-gray-500 mb-3">
             You must confirm the requester's financial standing before this request can be submitted.
             If the status is <strong>No</strong>, the request will be blocked.

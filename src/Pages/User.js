@@ -11,6 +11,7 @@ import {
 import * as XLSX from 'xlsx';
 import axios from 'axios';
 import ReplyEmailModal from './ReplyEmailModal';
+import { notify } from '../Utils/notify';
 
 // EMRAN rule: a member must be at least 45. Latest allowed date of birth = today minus 45 years.
 const MIN_MEMBER_AGE = 45;
@@ -31,7 +32,7 @@ export const AUTHORIZED_ACCOUNT_DUES_ADMIN_IDS = [
 
 // ── Helper: export users to Excel ───────────────────────────────────────────
 const exportToExcel = (users, filename = 'EMRAN_Users') => {
-  if (!users || users.length === 0) { alert('No users to export'); return; }
+  if (!users || users.length === 0) { notify('No users to export'); return; }
 
   const currentYear = new Date().getFullYear().toString();
 
@@ -74,8 +75,8 @@ const exportToExcel = (users, filename = 'EMRAN_Users') => {
   XLSX.writeFile(wb, `${filename}_${new Date().toISOString().slice(0, 10)}.xlsx`);
 };
 
-const inputCls = "w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#E30613] focus:border-[#E30613] outline-none transition";
-const selectCls = "w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#E30613] focus:border-[#E30613] outline-none transition appearance-none bg-white";
+const inputCls = "w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand focus:border-brand outline-none transition";
+const selectCls = "w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand focus:border-brand outline-none transition appearance-none bg-white";
 
 // ══════════════════════════════════════════════════════════════════════════════
 // ALL USERS  — mobile-responsive card layout on small screens
@@ -120,9 +121,9 @@ export const AllUsers = () => {
         localStorage.setItem('users', JSON.stringify(updated));
         return updated;
       });
-      alert('User deleted successfully');
+      notify('User deleted successfully');
     } catch (err) {
-      alert('Failed to delete user: ' + (err.response?.data?.message || err.message));
+      notify('Failed to delete user: ' + (err.response?.data?.message || err.message));
     }
   };
 
@@ -136,7 +137,7 @@ export const AllUsers = () => {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#001F5B] mb-3">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-navy mb-3">
             All Registered Users
           </h1>
           <p className="text-lg text-gray-600">Manage members, send messages, edit profiles</p>
@@ -148,7 +149,7 @@ export const AllUsers = () => {
             <FiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
             <input value={search} onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by name, surname, email or phone..."
-              className="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#E30613] outline-none" />
+              className="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand outline-none" />
           </div>
           <button onClick={() => exportToExcel(filtered, 'EMRAN_All_Users')}
             className="flex items-center gap-2 px-6 py-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl transition shadow-md whitespace-nowrap">
@@ -162,7 +163,7 @@ export const AllUsers = () => {
         <div className="hidden sm:block bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gradient-to-r from-[#001F5B] to-[#0A3D6B] text-white">
+              <thead className="bg-gradient-to-r from-navy to-navy-light text-white">
                 <tr>
                   {['Name', 'Surname', 'Email', 'Phone', `Dues (${currentYear})`, 'Registration', 'Actions'].map(h => (
                     <th key={h} className="px-5 py-4 text-left text-sm font-semibold whitespace-nowrap">{h}</th>
@@ -228,11 +229,11 @@ export const AllUsers = () => {
                 onClick={() => openDetailModal(user)}>
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[#001F5B] flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-navy flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
                       {user.fullname?.charAt(0).toUpperCase()}
                     </div>
                     <div>
-                      <p className="font-bold text-[#001F5B] text-base leading-tight">{user.fullname}</p>
+                      <p className="font-bold text-navy text-base leading-tight">{user.fullname}</p>
                       {user.surname && <p className="text-xs text-gray-600">Surname: {user.surname}</p>}
                       <p className="text-xs text-gray-500 truncate max-w-[180px]">{user.email}</p>
                     </div>
@@ -276,8 +277,8 @@ export const AllUsers = () => {
       {detailModalOpen && selectedDetailUser && (
         <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center px-4" onClick={() => setDetailModalOpen(false)}>
           <div className="bg-white rounded-3xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-8 shadow-2xl relative" onClick={e => e.stopPropagation()}>
-            <button onClick={() => setDetailModalOpen(false)} className="absolute top-5 right-5 text-gray-500 hover:text-[#E30613] text-2xl"><FiX /></button>
-            <h2 className="text-2xl font-bold text-[#001F5B] mb-6">{selectedDetailUser.fullname}</h2>
+            <button onClick={() => setDetailModalOpen(false)} className="absolute top-5 right-5 text-gray-500 hover:text-brand text-2xl"><FiX /></button>
+            <h2 className="text-2xl font-bold text-navy mb-6">{selectedDetailUser.fullname}</h2>
             <div className="space-y-4 text-base">
               <div><strong className="text-gray-600">Surname:</strong> {selectedDetailUser.surname || 'N/A'}</div>
               <div><strong className="text-gray-600">Email:</strong> {selectedDetailUser.email}</div>
@@ -306,7 +307,7 @@ export const AllUsers = () => {
             </div>
             <div className="mt-8 flex flex-wrap gap-3 justify-end">
               <button onClick={() => { setDetailModalOpen(false); navigate(`/useredit/${selectedDetailUser._id}`); }}
-                className="px-6 py-3 bg-[#E30613] text-white rounded-xl hover:bg-[#c20511] font-bold flex items-center gap-2">
+                className="px-6 py-3 bg-brand text-white rounded-xl hover:bg-brand-dark font-bold flex items-center gap-2">
                 <FiEdit /> Edit
               </button>
               <button onClick={() => { setDetailModalOpen(false); openMessageModal(selectedDetailUser); }}
@@ -474,8 +475,8 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
     const file = e.target.files[0];
     if (!file) return;
     const allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/svg+xml'];
-    if (!allowed.includes(file.type)) { alert('Only JPG, JPEG, PNG, SVG allowed'); return; }
-    if (file.size > 5 * 1024 * 1024) { alert('Image too large — max 5MB'); return; }
+    if (!allowed.includes(file.type)) { notify('Only JPG, JPEG, PNG, SVG allowed'); return; }
+    if (file.size > 5 * 1024 * 1024) { notify('Image too large — max 5MB'); return; }
     setSelectedImage(file);
     setImagePreview(URL.createObjectURL(file));
   };
@@ -520,12 +521,12 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
     e.preventDefault();
     // Surname is required by the model — catch it here with a clear message
     if (!String(formData.surname || '').trim()) {
-      alert('Surname is required. Please fill it in on the Personal tab.');
+      notify('Surname is required. Please fill it in on the Personal tab.');
       setActiveTab('basic');
       return;
     }
     if (dobTooYoung(formData.dateOfBirth)) {
-      alert(MIN_AGE_MSG);
+      notify(MIN_AGE_MSG);
       setActiveTab('basic');
       return;
     }
@@ -565,7 +566,7 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
     }
   };
 
-  if (loading) return <div className="text-center py-20 text-2xl text-[#001F5B]">Loading user data...</div>;
+  if (loading) return <div className="text-center py-20 text-2xl text-navy">Loading user data...</div>;
   if (error) return <div className="text-center py-20 text-2xl text-red-600">{error}</div>;
 
   const tabs = [
@@ -580,15 +581,15 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
     <div className="min-h-screen bg-gray-50 py-6 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto">
         <button onClick={() => navigate('/admin/users')}
-          className="flex items-center gap-2 text-[#E30613] hover:text-[#c20511] font-semibold mb-6 transition">
+          className="flex items-center gap-2 text-brand hover:text-brand-dark font-semibold mb-6 transition">
           <FiArrowLeft /> Back to Users
         </button>
 
         {successMsg && <div className="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-4 rounded">{successMsg}</div>}
         {error && <div className="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-4 rounded">{error}</div>}
 
-        <div className="bg-white rounded-3xl shadow-xl overflow-hidden border-t-8 border-[#E30613]">
-          <div className="bg-gradient-to-r from-[#001F5B] to-[#0A3D6B] text-white px-8 py-8 text-center">
+        <div className="bg-white rounded-3xl shadow-xl overflow-hidden border-t-8 border-brand">
+          <div className="bg-gradient-to-r from-navy to-navy-light text-white px-8 py-8 text-center">
             <h1 className="text-2xl sm:text-3xl font-bold">{formData.fullname || 'User Profile'}</h1>
             <p className="opacity-80 mt-1">{formData.role?.toUpperCase()}</p>
             {formData.staffId && <p className="text-xs opacity-60 mt-1">Staff ID: {formData.staffId}</p>}
@@ -598,7 +599,7 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
             {tabs.map(t => (
               <button key={t.key} onClick={() => setActiveTab(t.key)}
                 className={`px-5 py-3 text-sm font-semibold whitespace-nowrap transition border-b-2 -mb-px
-                  ${activeTab === t.key ? 'border-[#E30613] text-[#E30613] bg-white' : 'border-transparent text-gray-500 hover:text-gray-700'}`}>
+                  ${activeTab === t.key ? 'border-brand text-brand bg-white' : 'border-transparent text-gray-500 hover:text-gray-700'}`}>
                 {t.label}
               </button>
             ))}
@@ -610,7 +611,7 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
               <div className="space-y-6">
 
                 {/* ── PROFILE PHOTO UPLOAD ── */}
-                <h3 className="text-lg font-bold text-[#001F5B] border-b pb-2">Profile Photo</h3>
+                <h3 className="text-lg font-bold text-navy border-b pb-2">Profile Photo</h3>
                 <div className="flex flex-col sm:flex-row items-center gap-6 p-4 bg-gray-50 rounded-2xl">
                   {/* Current / preview avatar */}
                   <div className="relative flex-shrink-0">
@@ -622,7 +623,7 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <span className="text-3xl font-bold text-[#001F5B]">
+                        <span className="text-3xl font-bold text-navy">
                           {(formData.fullname || 'U').charAt(0).toUpperCase()}
                         </span>
                       )}
@@ -630,7 +631,7 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="absolute bottom-0 right-0 bg-[#E30613] text-white rounded-full p-1.5 shadow hover:bg-[#c20511] transition"
+                      className="absolute bottom-0 right-0 bg-brand text-white rounded-full p-1.5 shadow hover:bg-brand-dark transition"
                       title="Choose photo"
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -657,7 +658,7 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="px-4 py-2 border-2 border-[#001F5B] text-[#001F5B] rounded-xl text-sm font-semibold hover:bg-[#001F5B] hover:text-white transition"
+                        className="px-4 py-2 border-2 border-navy text-navy rounded-xl text-sm font-semibold hover:bg-navy hover:text-white transition"
                       >
                         Choose Photo
                       </button>
@@ -666,7 +667,7 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
                           type="button"
                           onClick={handleImageUpload}
                           disabled={imageUploading}
-                          className="px-4 py-2 bg-[#E30613] text-white rounded-xl text-sm font-semibold hover:bg-[#c20511] transition disabled:opacity-60"
+                          className="px-4 py-2 bg-brand text-white rounded-xl text-sm font-semibold hover:bg-brand-dark transition disabled:opacity-60"
                         >
                           {imageUploading ? 'Uploading...' : 'Upload Photo'}
                         </button>
@@ -690,7 +691,7 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
                 </div>
 
                 {/* ── PERSONAL FIELDS ── */}
-                <h3 className="text-lg font-bold text-[#001F5B] border-b pb-2">Personal Information</h3>
+                <h3 className="text-lg font-bold text-navy border-b pb-2">Personal Information</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   {[
                     { label: 'Full Name', name: 'fullname' },
@@ -722,7 +723,7 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
 
             {activeTab === 'retirement' && (
               <div className="space-y-6">
-                <h3 className="text-lg font-bold text-[#001F5B] border-b pb-2">Retirement Details</h3>
+                <h3 className="text-lg font-bold text-navy border-b pb-2">Retirement Details</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Staff ID</label>
@@ -768,7 +769,7 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
             {activeTab === 'family' && (
               <div className="space-y-8">
                 <div>
-                  <h3 className="text-lg font-bold text-[#001F5B] border-b pb-2 mb-4">Spouse</h3>
+                  <h3 className="text-lg font-bold text-navy border-b pb-2 mb-4">Spouse</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">Spouse Full Name</label>
@@ -782,7 +783,7 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-bold text-[#001F5B] border-b pb-2 mb-4">Next of Kin</h3>
+                  <h3 className="text-lg font-bold text-navy border-b pb-2 mb-4">Next of Kin</h3>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
@@ -800,7 +801,7 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-bold text-[#001F5B] border-b pb-2 mb-4">Beneficiary</h3>
+                  <h3 className="text-lg font-bold text-navy border-b pb-2 mb-4">Beneficiary</h3>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
@@ -821,7 +822,7 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
 
             {activeTab === 'account' && (
               <div className="space-y-6">
-                <h3 className="text-lg font-bold text-[#001F5B] border-b pb-2">Account & Status</h3>
+                <h3 className="text-lg font-bold text-navy border-b pb-2">Account & Status</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Role</label>
@@ -840,18 +841,18 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
                   ].map(f => (
                     <div key={f.name} className="flex items-center gap-3 pt-6">
                       <input type="checkbox" checked={!!formData[f.name]} onChange={handleChange} name={f.name}
-                        className="w-5 h-5 accent-[#E30613]" />
+                        className="w-5 h-5 accent-brand" />
                       <label className="text-sm font-medium text-gray-700">{f.label}</label>
                     </div>
                   ))}
                 </div>
 
                 <div className="border-t pt-6">
-                  <h4 className="text-base font-bold text-[#001F5B] mb-4">Registration Fee</h4>
+                  <h4 className="text-base font-bold text-navy mb-4">Registration Fee</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 bg-gray-50 p-5 rounded-xl">
                     <div className="flex items-center gap-3">
                       <input type="checkbox" checked={!!formData.registration.payment} onChange={handleChange}
-                        name="registration.payment" className="w-5 h-5 accent-[#E30613]" />
+                        name="registration.payment" className="w-5 h-5 accent-brand" />
                       <label className="text-sm font-medium">Paid Registration</label>
                     </div>
                     <div>
@@ -872,9 +873,9 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
             {activeTab === 'dues' && (
               <div className="space-y-6">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-bold text-[#001F5B]">Annual Dues</h3>
+                  <h3 className="text-lg font-bold text-navy">Annual Dues</h3>
                   <button type="button" onClick={addNewDuesYear}
-                    className="px-5 py-2 bg-[#001F5B] text-white rounded-lg hover:bg-[#0A3D6B] text-sm font-medium">
+                    className="px-5 py-2 bg-navy text-white rounded-lg hover:bg-navy-light text-sm font-medium">
                     + Add Year
                   </button>
                 </div>
@@ -893,7 +894,7 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
                     name="debt"
                     value={formData.debt || 0}
                     onChange={handleChange}
-                    className="w-full px-4 py-2 border-2 border-gray-200 rounded-lg text-base focus:border-[#E30613] outline-none bg-white mb-3"
+                    className="w-full px-4 py-2 border-2 border-gray-200 rounded-lg text-base focus:border-brand outline-none bg-white mb-3"
                     min="0"
                   />
                   <div className={`flex items-center gap-2 text-sm font-bold ${
@@ -924,7 +925,7 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
                       <div className="flex items-center gap-3">
                         <input type="checkbox" checked={formData.dues[selectedDuesYear].payment || false}
                           onChange={handleChange} name={`dues.${selectedDuesYear}.payment`}
-                          className="w-5 h-5 accent-[#E30613]" />
+                          className="w-5 h-5 accent-brand" />
                         <label className="font-medium">Paid for {selectedDuesYear}</label>
                       </div>
                       <div>
@@ -945,7 +946,7 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
 
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm border rounded-xl overflow-hidden">
-                    <thead className="bg-[#001F5B] text-white">
+                    <thead className="bg-navy text-white">
                       <tr>
                         <th className="px-4 py-2 text-left">Year</th>
                         <th className="px-4 py-2 text-center">Status</th>
@@ -976,7 +977,7 @@ const currentAdmin = JSON.parse(localStorage.getItem('adminData') || '{}');
                 Cancel
               </button>
               <button type="submit"
-                className="px-8 py-3 bg-[#E30613] text-white rounded-xl hover:bg-[#c20511] font-bold flex items-center gap-2 shadow-md">
+                className="px-8 py-3 bg-brand text-white rounded-xl hover:bg-brand-dark font-bold flex items-center gap-2 shadow-md">
                 <FiSave /> Save Changes
               </button>
             </div>
@@ -1036,10 +1037,10 @@ useEffect(() => {
         localStorage.setItem('users', JSON.stringify(newUsers));
         return newUsers;
       });
-      alert('User deleted successfully');
+      notify('User deleted successfully');
     } catch (err) {
       console.error('Delete error:', err.response ? err.response.data : err.message);
-      alert('Failed to delete user: ' + (err.response?.data?.message || err.message));
+      notify('Failed to delete user: ' + (err.response?.data?.message || err.message));
     }
   };
 
@@ -1055,10 +1056,10 @@ useEffect(() => {
         'https://emran-backend.onrender.com/mobilcreateadmin/resendpaymentemail',
         { id: user._id }
       );
-      alert(response.data.message || 'Email resent successfully!');
+      notify(response.data.message || 'Email resent successfully!');
     } catch (err) {
       console.error('Resend error:', err.response?.data || err.message);
-      alert(err.response?.data?.message || 'Failed to resend email');
+      notify(err.response?.data?.message || 'Failed to resend email');
     }
   };
 
@@ -1072,10 +1073,10 @@ useEffect(() => {
         'https://emran-backend.onrender.com/mobilcreateadmin/sendwelcomeemail',
         { id: user._id }
       );
-      alert(response.data.message || 'Welcome email sent successfully!');
+      notify(response.data.message || 'Welcome email sent successfully!');
     } catch (err) {
       console.error('Welcome email error:', err.response?.data || err.message);
-      alert(err.response?.data?.message || 'Failed to send welcome email');
+      notify(err.response?.data?.message || 'Failed to send welcome email');
     } finally {
       setSendingWelcome(false);
     }
@@ -1085,7 +1086,7 @@ useEffect(() => {
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-[#001F5B] mb-4">Find a User</h1>
+          <h1 className="text-4xl md:text-5xl font-extrabold text-navy mb-4">Find a User</h1>
           <p className="text-xl text-gray-600">Search members by name, email, or phone number</p>
         </div>
 
@@ -1095,7 +1096,7 @@ useEffect(() => {
               <label key={t} className="flex items-center gap-3 cursor-pointer">
                 <input type="radio" name="searchType" value={t} checked={searchType === t}
                   onChange={(e) => setSearchType(e.target.value)}
-                  className="w-5 h-5 text-[#E30613] border-gray-300 rounded focus:ring-[#E30613]" />
+                  className="w-5 h-5 text-brand border-gray-300 rounded focus:ring-brand" />
                 <span className="text-lg font-medium text-gray-700 capitalize">By {t}</span>
               </label>
             ))}
@@ -1103,9 +1104,9 @@ useEffect(() => {
           <div className="flex gap-4">
             <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={searchType === 'name' ? 'Enter full name...' : searchType === 'email' ? 'Enter email...' : 'Enter phone number...'}
-              className="flex-1 px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition" required />
+              className="flex-1 px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition" required />
             <button type="submit" disabled={loading}
-              className="px-10 py-4 bg-[#E30613] text-white rounded-xl hover:bg-[#c20511] transition font-bold flex items-center gap-3">
+              className="px-10 py-4 bg-brand text-white rounded-xl hover:bg-brand-dark transition font-bold flex items-center gap-3">
               <FiSearch /> Search
             </button>
           </div>
@@ -1117,7 +1118,7 @@ useEffect(() => {
               <label key={t} className="flex items-center gap-2 sm:gap-3 cursor-pointer">
                 <input type="radio" name="searchType" value={t} checked={searchType === t}
                   onChange={(e) => setSearchType(e.target.value)}
-                  className="w-4 h-4 sm:w-5 sm:h-5 text-[#E30613] border-gray-300 rounded focus:ring-[#E30613]" />
+                  className="w-4 h-4 sm:w-5 sm:h-5 text-brand border-gray-300 rounded focus:ring-brand" />
                 <span className="text-base sm:text-lg font-medium text-gray-700 capitalize">By {t}</span>
               </label>
             ))}
@@ -1125,16 +1126,16 @@ useEffect(() => {
           <div className="flex flex-col sm:flex-row gap-3">
             <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={searchType === 'name' ? 'Enter full name...' : searchType === 'email' ? 'Enter email...' : 'Enter phone number...'}
-              className="flex-1 px-4 py-3 sm:px-6 sm:py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition text-sm sm:text-base" required />
+              className="flex-1 px-4 py-3 sm:px-6 sm:py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition text-sm sm:text-base" required />
             <button type="submit" disabled={loading}
-              className="px-6 py-3 sm:px-10 sm:py-4 bg-[#E30613] text-white rounded-xl hover:bg-[#c20511] transition font-bold flex items-center gap-2 sm:gap-3 text-sm sm:text-base">
+              className="px-6 py-3 sm:px-10 sm:py-4 bg-brand text-white rounded-xl hover:bg-brand-dark transition font-bold flex items-center gap-2 sm:gap-3 text-sm sm:text-base">
               <FiSearch /> Search
             </button>
           </div>
         </form>
 
         {loading ? (
-          <div className="text-center py-16 text-2xl text-[#001F5B] animate-pulse">Searching...</div>
+          <div className="text-center py-16 text-2xl text-navy animate-pulse">Searching...</div>
         ) : error ? (
           <div className="text-center py-16 text-2xl text-red-600">{error}</div>
         ) : results.length === 0 ? (
@@ -1143,7 +1144,7 @@ useEffect(() => {
           <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200">
             <div className="overflow-x-auto">
               <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gradient-to-r from-[#001F5B] to-[#0A3D6B] text-white">
+                <thead className="bg-gradient-to-r from-navy to-navy-light text-white">
                   <tr>
                     <th className="px-6 py-5 text-left text-lg font-semibold">Name</th>
                     <th className="px-6 py-5 text-left text-lg font-semibold">Surname</th>
@@ -1217,8 +1218,8 @@ useEffect(() => {
           <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center px-4" onClick={() => setDetailModalOpen(false)}>
             <div className="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-10 shadow-2xl" onClick={e => e.stopPropagation()}>
               <div className="flex justify-between items-center mb-8">
-                <h2 className="text-3xl font-bold text-[#001F5B]">User Details: {selectedDetailUser.fullname}</h2>
-                <button onClick={() => setDetailModalOpen(false)} className="text-3xl text-gray-600 hover:text-[#E30613]"><FiX /></button>
+                <h2 className="text-3xl font-bold text-navy">User Details: {selectedDetailUser.fullname}</h2>
+                <button onClick={() => setDetailModalOpen(false)} className="text-3xl text-gray-600 hover:text-brand"><FiX /></button>
               </div>
 
               <div className="space-y-6 text-lg">
@@ -1261,15 +1262,15 @@ useEffect(() => {
 
               <div className="max-lg:hidden mt-10 flex justify-end gap-6">
                 <button onClick={() => resendPaymentEmail(selectedDetailUser)}
-                  className="px-4 py-2 bg-[#E30613] text-white rounded-xl hover:bg-[#c20511] transition">
+                  className="px-4 py-2 bg-brand text-white rounded-xl hover:bg-brand-dark transition">
                   Send Payment Email
                 </button>
                 <button onClick={() => sendWelcomeEmail(selectedDetailUser)} disabled={sendingWelcome}
-                  className="px-4 py-2 bg-[#001F5B] text-white rounded-xl hover:bg-[#00133a] transition disabled:opacity-50 disabled:cursor-not-allowed">
+                  className="px-4 py-2 bg-navy text-white rounded-xl hover:bg-[#00133a] transition disabled:opacity-50 disabled:cursor-not-allowed">
                   {sendingWelcome ? 'Sending...' : 'Send Welcome Email'}
                 </button>
                 <button onClick={() => navigate(`/useredit/${selectedDetailUser._id}`)}
-                  className="px-8 py-4 bg-[#E30613] text-white rounded-xl hover:bg-[#c20511] transition">
+                  className="px-8 py-4 bg-brand text-white rounded-xl hover:bg-brand-dark transition">
                   Edit Profile
                 </button>
                 <button onClick={() => { setDetailModalOpen(false); openMessageModal(selectedDetailUser); }}
@@ -1280,15 +1281,15 @@ useEffect(() => {
 
               <div className="hidden max-lg:flex flex-col sm:flex-row mt-8 justify-end gap-3 sm:gap-4 w-full">
                 <button onClick={() => resendPaymentEmail(selectedDetailUser)}
-                  className="w-full sm:w-auto px-4 py-2 text-sm sm:text-base bg-[#E30613] text-white rounded-lg hover:bg-[#c20511] transition">
+                  className="w-full sm:w-auto px-4 py-2 text-sm sm:text-base bg-brand text-white rounded-lg hover:bg-brand-dark transition">
                   Send Payment Email
                 </button>
                 <button onClick={() => sendWelcomeEmail(selectedDetailUser)} disabled={sendingWelcome}
-                  className="w-full sm:w-auto px-4 py-2 text-sm sm:text-base bg-[#001F5B] text-white rounded-lg hover:bg-[#00133a] transition disabled:opacity-50 disabled:cursor-not-allowed">
+                  className="w-full sm:w-auto px-4 py-2 text-sm sm:text-base bg-navy text-white rounded-lg hover:bg-[#00133a] transition disabled:opacity-50 disabled:cursor-not-allowed">
                   {sendingWelcome ? 'Sending...' : 'Send Welcome Email'}
                 </button>
                 <button onClick={() => navigate(`/useredit/${selectedDetailUser._id}`)}
-                  className="w-full sm:w-auto px-4 py-2 text-sm sm:text-base bg-[#E30613] text-white rounded-lg hover:bg-[#c20511] transition">
+                  className="w-full sm:w-auto px-4 py-2 text-sm sm:text-base bg-brand text-white rounded-lg hover:bg-brand-dark transition">
                   Edit Profile
                 </button>
                 <button onClick={() => { setDetailModalOpen(false); openMessageModal(selectedDetailUser); }}
@@ -1366,7 +1367,7 @@ export const DuesStatus = () => {
     <div className="min-h-screen bg-gray-50 py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-10">
-          <h1 className="text-4xl font-extrabold text-[#001F5B] mb-3">Dues Status</h1>
+          <h1 className="text-4xl font-extrabold text-navy mb-3">Dues Status</h1>
           <p className="text-gray-600">Filter and export members by dues payment year</p>
         </div>
 
@@ -1375,7 +1376,7 @@ export const DuesStatus = () => {
             <div>
               <label className="block text-sm font-semibold text-gray-600 mb-1 uppercase tracking-wide">Year</label>
               <select value={selectedYear} onChange={(e) => setSelectedYear(e.target.value)}
-                className="px-5 py-3 border-2 border-gray-200 rounded-xl focus:border-[#E30613] outline-none text-base">
+                className="px-5 py-3 border-2 border-gray-200 rounded-xl focus:border-brand outline-none text-base">
                 {Array.from({ length: new Date().getFullYear() + 5 - 2022 + 1 }, (_, i) => (2022 + i).toString()).map(y => <option key={y} value={y}>{y}</option>)}
               </select>
             </div>
@@ -1410,14 +1411,14 @@ export const DuesStatus = () => {
         </div>
 
         {loading ? (
-          <div className="text-center py-20 text-xl text-[#001F5B] animate-pulse">Loading...</div>
+          <div className="text-center py-20 text-xl text-navy animate-pulse">Loading...</div>
         ) : filteredUsers.length === 0 ? (
           <div className="text-center py-20 text-gray-500">No {duesStatus} members found for {selectedYear}</div>
         ) : (
           <>
             <div className="hidden sm:block bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200">
               <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gradient-to-r from-[#001F5B] to-[#0A3D6B] text-white">
+                <thead className="bg-gradient-to-r from-navy to-navy-light text-white">
                   <tr>
                     <th className="px-5 py-4 text-left text-sm font-semibold">Name</th>
                     <th className="px-5 py-4 text-left text-sm font-semibold">Surname</th>
@@ -1457,7 +1458,7 @@ export const DuesStatus = () => {
                 return (
                   <div key={user._id} className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
                     <div className="flex justify-between items-start mb-1">
-                      <p className="font-bold text-[#001F5B] text-sm">{user.fullname}</p>
+                      <p className="font-bold text-navy text-sm">{user.fullname}</p>
                       <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${yearDues?.payment ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
                         {yearDues?.payment ? 'Paid' : 'Unpaid'}
                       </span>

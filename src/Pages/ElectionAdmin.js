@@ -148,12 +148,12 @@ const CreateElectionForm = ({ adminId, onCreated }) => {
     }
   };
 
-  const inputCls = "w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-[#E30613] focus:outline-none transition";
+  const inputCls = "w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-brand focus:outline-none transition";
 
   return (
     <div className="bg-white rounded-3xl shadow-xl p-4 sm:p-8 mb-8 sm:mb-10">
-      <h2 className="text-xl sm:text-2xl font-extrabold text-[#001F5B] mb-6 flex items-center gap-3">
-        <FiPlus className="text-[#E30613]" /> Create New Election
+      <h2 className="text-xl sm:text-2xl font-extrabold text-navy mb-6 flex items-center gap-3">
+        <FiPlus className="text-brand" /> Create New Election
       </h2>
 
       {error && (
@@ -186,9 +186,9 @@ const CreateElectionForm = ({ adminId, onCreated }) => {
         {/* Positions */}
         <div>
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-            <h3 className="text-lg font-bold text-[#001F5B]">Positions & Candidates</h3>
+            <h3 className="text-lg font-bold text-navy">Positions & Candidates</h3>
             <button type="button" onClick={addPosition}
-              className="flex items-center justify-center gap-2 text-sm font-semibold text-[#001F5B] border-2 border-[#001F5B] px-4 py-3 rounded-xl hover:bg-[#001F5B] hover:text-white transition w-full sm:w-auto">
+              className="flex items-center justify-center gap-2 text-sm font-semibold text-navy border-2 border-navy px-4 py-3 rounded-xl hover:bg-navy hover:text-white transition w-full sm:w-auto">
               <FiPlus /> Add Position
             </button>
           </div>
@@ -197,12 +197,12 @@ const CreateElectionForm = ({ adminId, onCreated }) => {
             {positions.map((pos, pi) => (
               <div key={pi} className="bg-gray-50 rounded-2xl p-3 sm:p-5 border border-gray-200">
                 <div className="flex items-center gap-2 sm:gap-3 mb-4">
-                  <div className="w-7 h-7 rounded-full bg-[#001F5B] text-white text-xs font-bold flex items-center justify-center flex-shrink-0">
+                  <div className="w-7 h-7 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center flex-shrink-0">
                     {pi + 1}
                   </div>
                   <input value={pos.title} onChange={e => setPositionTitle(pi, e.target.value)}
                     placeholder="Position title, e.g. President"
-                    className="flex-1 min-w-0 px-3 sm:px-4 py-3 border-2 border-gray-200 rounded-xl text-sm font-semibold focus:border-[#E30613] focus:outline-none" />
+                    className="flex-1 min-w-0 px-3 sm:px-4 py-3 border-2 border-gray-200 rounded-xl text-sm font-semibold focus:border-brand focus:outline-none" />
                   {positions.length > 1 && (
                     <button type="button" onClick={() => removePosition(pi)}
                       className="text-red-500 hover:text-red-700 p-2 flex-shrink-0"><FiTrash2 /></button>
@@ -226,7 +226,7 @@ const CreateElectionForm = ({ adminId, onCreated }) => {
                               onFocus={() => setOpenDropdown(searchKey)}
                               onBlur={() => setTimeout(() => setOpenDropdown(null), 150)}
                               placeholder="Search member name or email... *"
-                              className="w-full px-3 py-3 border border-gray-200 rounded-lg text-sm focus:border-[#E30613] focus:outline-none" />
+                              className="w-full px-3 py-3 border border-gray-200 rounded-lg text-sm focus:border-brand focus:outline-none" />
                             {suggestions.length > 0 && (
                               <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-gray-200 rounded-xl shadow-xl z-30 max-h-56 overflow-y-auto">
                                 {suggestions.map(u => (
@@ -236,7 +236,7 @@ const CreateElectionForm = ({ adminId, onCreated }) => {
                                     className="w-full text-left px-4 py-3 hover:bg-gray-50 flex items-center gap-3 text-sm border-b border-gray-50 last:border-0">
                                     {getProfilePhoto(u)
                                       ? <img src={getProfilePhoto(u)} alt={u.fullname} className="w-8 h-8 rounded-full object-cover flex-shrink-0 border border-gray-200" />
-                                      : <div className="w-8 h-8 rounded-full bg-[#001F5B]/10 flex items-center justify-center text-xs font-bold text-[#001F5B] flex-shrink-0">
+                                      : <div className="w-8 h-8 rounded-full bg-navy/10 flex items-center justify-center text-xs font-bold text-navy flex-shrink-0">
                                           {u.fullname?.charAt(0)}
                                         </div>
                                     }
@@ -265,18 +265,18 @@ const CreateElectionForm = ({ adminId, onCreated }) => {
                             <input value={c.photo}
                               onChange={e => setCandidateField(pi, ci, 'photo', e.target.value)}
                               placeholder={c.userId ? "Photo auto-filled from profile — edit if needed" : "Photo URL (optional)"}
-                              className="flex-1 px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[#E30613] focus:outline-none" />
+                              className="flex-1 px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-brand focus:outline-none" />
                           </div>
                           <input value={c.manifesto}
                             onChange={e => setCandidateField(pi, ci, 'manifesto', e.target.value)}
                             placeholder="Brief manifesto (optional)"
-                            className="px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[#E30613] focus:outline-none" />
+                            className="px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-brand focus:outline-none" />
                         </div>
                       </div>
                     );
                   })}
                   <button type="button" onClick={() => addCandidate(pi)}
-                    className="text-sm text-[#E30613] font-semibold flex items-center gap-1 hover:underline py-2">
+                    className="text-sm text-brand font-semibold flex items-center gap-1 hover:underline py-2">
                     <FiPlus className="text-xs" /> Add Candidate
                   </button>
                 </div>
@@ -339,7 +339,7 @@ const ElectionCard = ({ election: initElection, onDeleted }) => {
         onClick={() => setExpanded(x => !x)}>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-3 flex-wrap">
-            <h3 className="text-base sm:text-lg font-bold text-[#001F5B] truncate">{election.title}</h3>
+            <h3 className="text-base sm:text-lg font-bold text-navy truncate">{election.title}</h3>
             {statusBadge(election.status)}
           </div>
           <p className="text-xs sm:text-sm text-gray-400 mt-1 flex items-center gap-2 flex-wrap">
@@ -372,7 +372,7 @@ const ElectionCard = ({ election: initElection, onDeleted }) => {
           <div className="mt-5 space-y-5">
             {election.positions.map((pos, pi) => (
               <div key={pi}>
-                <h4 className="text-sm font-bold text-[#001F5B] uppercase tracking-wide mb-3 flex items-center gap-2">
+                <h4 className="text-sm font-bold text-navy uppercase tracking-wide mb-3 flex items-center gap-2">
                   <FiBarChart2 /> {pos.title}
                 </h4>
                 <div className="space-y-2">
@@ -385,7 +385,7 @@ const ElectionCard = ({ election: initElection, onDeleted }) => {
                         <div key={ci} className="flex items-center gap-2 sm:gap-3">
                           {c.photo
                             ? <img src={c.photo} alt={c.fullName} className="w-8 h-8 rounded-full object-cover flex-shrink-0 border border-gray-200" />
-                            : <div className="w-8 h-8 rounded-full bg-[#001F5B]/10 flex items-center justify-center flex-shrink-0 text-xs font-bold text-[#001F5B]">
+                            : <div className="w-8 h-8 rounded-full bg-navy/10 flex items-center justify-center flex-shrink-0 text-xs font-bold text-navy">
                                 {c.fullName.charAt(0)}
                               </div>
                           }
@@ -494,7 +494,7 @@ const AdminElections = () => {
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 sm:mb-8 gap-4">
           <div>
-            <h1 className="text-2xl sm:text-4xl font-extrabold text-[#001F5B]">Elections</h1>
+            <h1 className="text-2xl sm:text-4xl font-extrabold text-navy">Elections</h1>
             <p className="text-gray-500 mt-1 text-sm sm:text-base">Create, manage, and declare results for EMRAN elections.</p>
           </div>
           <button onClick={() => setShowForm(x => !x)}
@@ -507,11 +507,11 @@ const AdminElections = () => {
         {showForm && <CreateElectionForm adminId={adminId} onCreated={handleCreated} />}
 
         {loading ? (
-          <div className="text-center py-20 text-[#001F5B] text-xl animate-pulse">Loading elections...</div>
+          <div className="text-center py-20 text-navy text-xl animate-pulse">Loading elections...</div>
         ) : elections.length === 0 ? (
           <div className="bg-white rounded-3xl shadow-lg p-10 sm:p-16 text-center">
             <div className="text-6xl mb-4">🗳️</div>
-            <h3 className="text-xl sm:text-2xl font-bold text-[#001F5B] mb-2">No elections yet</h3>
+            <h3 className="text-xl sm:text-2xl font-bold text-navy mb-2">No elections yet</h3>
             <p className="text-gray-500">Tap "New Election" above to create your first election.</p>
           </div>
         ) : (

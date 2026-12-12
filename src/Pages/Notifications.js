@@ -117,7 +117,7 @@ const Notifications = () => {
 
   return (
     <div>
-      <h1 className="text-4xl font-bold text-[#001F5B] mb-8">Manage Notifications</h1>
+      <h1 className="text-4xl font-bold text-navy mb-8">Manage Notifications</h1>
 
       {/* Feedback banner */}
       {feedback.text && (
@@ -132,12 +132,12 @@ const Notifications = () => {
 
       {/* Form */}
       <div className="bg-white rounded-3xl shadow-xl p-8 mb-12">
-        <h2 className="text-2xl font-bold text-[#001F5B] mb-2">
+        <h2 className="text-2xl font-bold text-navy mb-2">
           {form.id ? '✏️ Edit Notification' : '➕ New Notification'}
         </h2>
         {!form.id && (
           <p className="text-gray-500 text-sm mb-6 flex items-center gap-2">
-            <FiBell className="text-[#E30613]" />
+            <FiBell className="text-brand" />
             Saving a new notification will instantly send a browser push notification to all subscribed members.
           </p>
         )}
@@ -147,21 +147,21 @@ const Notifications = () => {
             placeholder="Notification Title"
             value={form.title}
             onChange={(e) => setForm({ ...form, title: e.target.value })}
-            className="w-full p-6 border-2 border-gray-200 rounded-2xl text-lg focus:border-[#E30613] focus:outline-none"
+            className="w-full p-6 border-2 border-gray-200 rounded-2xl text-lg focus:border-brand focus:outline-none"
             required
           />
           <textarea
             placeholder="Notification Message"
             value={form.message}
             onChange={(e) => setForm({ ...form, message: e.target.value })}
-            className="w-full p-6 border-2 border-gray-200 rounded-2xl text-lg focus:border-[#E30613] focus:outline-none h-32 resize-none"
+            className="w-full p-6 border-2 border-gray-200 rounded-2xl text-lg focus:border-brand focus:outline-none h-32 resize-none"
             required
           />
           <div className="flex flex-wrap gap-4">
             <button
               type="submit"
               disabled={saving}
-              className="flex items-center gap-2 bg-[#E30613] hover:bg-[#c20511] text-white text-xl font-bold px-10 py-4 rounded-2xl shadow-lg transition transform hover:scale-105 disabled:opacity-60"
+              className="flex items-center gap-2 bg-brand hover:bg-brand-dark text-white text-xl font-bold px-10 py-4 rounded-2xl shadow-lg transition transform hover:scale-105 disabled:opacity-60"
             >
               <FiPlus />
               {saving ? 'Saving...' : form.id ? 'Update Notification' : 'Send Notification'}
@@ -181,7 +181,7 @@ const Notifications = () => {
 
       {/* List */}
       {loading ? (
-        <div className="text-center text-xl text-[#001F5B] animate-pulse py-12">Loading notifications...</div>
+        <div className="text-center text-xl text-navy animate-pulse py-12">Loading notifications...</div>
       ) : items.length === 0 ? (
         <div className="text-center text-gray-500 text-xl py-12">No notifications yet. Create one above.</div>
       ) : (
@@ -191,8 +191,8 @@ const Notifications = () => {
               className="bg-white rounded-3xl shadow-xl p-8 flex flex-col sm:flex-row justify-between items-start gap-4">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-2">
-                  <FiBell className="text-[#E30613] text-xl flex-shrink-0" />
-                  <h3 className="text-2xl font-bold text-[#001F5B]">{item.title}</h3>
+                  <FiBell className="text-brand text-xl flex-shrink-0" />
+                  <h3 className="text-2xl font-bold text-navy">{item.title}</h3>
                 </div>
                 <p className="text-lg text-gray-700 mb-3">{item.message || item.content || ''}</p>
                 {(item.createdAt || item.timestamps) && (

@@ -185,7 +185,7 @@ const ImageUploader = ({ images, onChange }) => {
         ))}
         {images.length < 4 && (
           <button type="button" onClick={() => inputRef.current?.click()}
-            className="aspect-square rounded-xl border-2 border-dashed border-gray-300 flex flex-col items-center justify-center text-gray-400 hover:border-[#E30613] hover:text-[#E30613] transition bg-gray-50">
+            className="aspect-square rounded-xl border-2 border-dashed border-gray-300 flex flex-col items-center justify-center text-gray-400 hover:border-brand hover:text-brand transition bg-gray-50">
             <span className="text-2xl mb-1">+</span>
             <span className="text-xs">Add Photo</span>
           </button>
@@ -268,7 +268,7 @@ const TemplateModal = ({ template, adminId, onClose, onSuccess }) => {
           <div className="flex items-center gap-3">
             <span className="text-3xl">{template.emoji}</span>
             <div>
-              <h2 className="text-2xl font-extrabold text-[#001F5B]">{template.label}</h2>
+              <h2 className="text-2xl font-extrabold text-navy">{template.label}</h2>
               <p className="text-sm text-gray-500">{template.description}</p>
             </div>
           </div>
@@ -297,7 +297,7 @@ const TemplateModal = ({ template, adminId, onClose, onSuccess }) => {
                   onChange={e => setField(f.name, e.target.value)}
                   placeholder={f.placeholder || ''}
                   rows={f.rows || 4}
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-[#E30613] focus:outline-none resize-none transition"
+                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-brand focus:outline-none resize-none transition"
                 />
               ) : (
                 <input
@@ -305,7 +305,7 @@ const TemplateModal = ({ template, adminId, onClose, onSuccess }) => {
                   value={fields[f.name] || ''}
                   onChange={e => setField(f.name, e.target.value)}
                   placeholder={f.placeholder || ''}
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-[#E30613] focus:outline-none transition"
+                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-brand focus:outline-none transition"
                 />
               )}
             </div>
@@ -359,7 +359,7 @@ const NewsEvents = () => {
 
         {/* Header */}
         <div className="mb-10 text-center">
-          <h1 className="text-4xl font-extrabold text-[#001F5B] mb-2">Create News & Event</h1>
+          <h1 className="text-4xl font-extrabold text-navy mb-2">Create News & Event</h1>
           <p className="text-gray-500 text-lg">Choose a template to get started. Each template auto-generates the right message format.</p>
         </div>
 

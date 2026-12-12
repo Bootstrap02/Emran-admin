@@ -73,7 +73,7 @@ const ReplyEmailModal = ({ user, isOpen, onClose, defaultSubject = '' }) => {
         onClick={(e) => e.stopPropagation()}
       >
         {/* ── Header ── */}
-        <div className="bg-gradient-to-r from-[#001F5B] to-[#003494] px-6 py-5 flex items-center justify-between">
+        <div className="bg-gradient-to-r from-navy to-[#003494] px-6 py-5 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center overflow-hidden flex-shrink-0">
               {user.image?.[0]
@@ -110,27 +110,27 @@ const ReplyEmailModal = ({ user, isOpen, onClose, defaultSubject = '' }) => {
           {/* Subject */}
           <div>
             <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">
-              Subject <span className="text-[#E30613]">*</span>
+              Subject <span className="text-brand">*</span>
             </label>
             <input
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               placeholder="e.g. Re: Your membership dues"
-              className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#E30613]/30 focus:border-[#E30613]"
+              className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand"
             />
           </div>
 
           {/* Message */}
           <div>
             <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">
-              Message <span className="text-[#E30613]">*</span>
+              Message <span className="text-brand">*</span>
             </label>
             <textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Type your message here…"
               rows={7}
-              className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#E30613]/30 focus:border-[#E30613] resize-none leading-relaxed"
+              className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand resize-none leading-relaxed"
             />
           </div>
 
@@ -150,7 +150,7 @@ const ReplyEmailModal = ({ user, isOpen, onClose, defaultSubject = '' }) => {
             className={`px-7 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition ${
               sending || !subject.trim() || !message.trim()
                 ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                : 'bg-[#E30613] hover:bg-[#c20511] text-white shadow-md active:scale-95'
+                : 'bg-brand hover:bg-brand-dark text-white shadow-md active:scale-95'
             }`}>
             {sending ? <><FiLoader className="animate-spin" size={14}/>Sending…</> : <><FiSend size={14}/>Send Email</>}
           </button>

@@ -75,15 +75,15 @@ const TreasurerAction = () => {
 
   if (loading) return (
     <div className="flex items-center justify-center min-h-screen">
-      <div className="animate-pulse text-[#001F5B] text-xl">Loading...</div>
+      <div className="animate-pulse text-navy text-xl">Loading...</div>
     </div>
   );
 
   return (
     <div className="max-w-2xl mx-auto py-8 px-4">
       <div className="mb-6">
-        <p className="text-xs font-bold text-[#E30613] uppercase tracking-widest mb-1">Treasurer</p>
-        <h1 className="text-3xl font-extrabold text-[#001F5B]">Confirm Payment Execution</h1>
+        <p className="text-xs font-bold text-brand uppercase tracking-widest mb-1">Treasurer</p>
+        <h1 className="text-3xl font-extrabold text-navy">Confirm Payment Execution</h1>
         <p className="text-gray-500 text-sm mt-1">Verify your OTP and confirm that the bank transfer has been completed.</p>
       </div>
 
@@ -102,7 +102,7 @@ const TreasurerAction = () => {
         <div className="space-y-5">
           {/* Payment summary */}
           <div className="bg-white rounded-2xl shadow-lg p-6">
-            <h2 className="text-lg font-bold text-[#001F5B] mb-4">{pr.requestRef}</h2>
+            <h2 className="text-lg font-bold text-navy mb-4">{pr.requestRef}</h2>
             <div className="space-y-3">
               {[
                 ['Purpose', pr.purpose],
@@ -113,7 +113,7 @@ const TreasurerAction = () => {
               ].map(([l, v]) => (
                 <div key={l} className="flex gap-3 text-sm">
                   <span className="text-gray-400 font-semibold w-28 flex-shrink-0">{l}</span>
-                  <span className={`text-gray-800 ${l === 'Amount' ? 'font-bold text-[#001F5B]' : ''}`}>{v}</span>
+                  <span className={`text-gray-800 ${l === 'Amount' ? 'font-bold text-navy' : ''}`}>{v}</span>
                 </div>
               ))}
             </div>
@@ -123,11 +123,11 @@ const TreasurerAction = () => {
           {!done && (
             <div className="bg-white rounded-2xl shadow-lg p-6">
               <div className="flex items-center gap-3 mb-5">
-                <div className="w-10 h-10 rounded-full bg-[#001F5B]/10 flex items-center justify-center">
-                  <FiShield className="text-[#001F5B] text-xl" />
+                <div className="w-10 h-10 rounded-full bg-navy/10 flex items-center justify-center">
+                  <FiShield className="text-navy text-xl" />
                 </div>
                 <div>
-                  <p className="font-bold text-[#001F5B] text-sm">Identity Verification Required</p>
+                  <p className="font-bold text-navy text-sm">Identity Verification Required</p>
                   <p className="text-xs text-gray-500">Enter the OTP sent to the EMRAN annuitants mailbox</p>
                 </div>
               </div>
@@ -137,10 +137,10 @@ const TreasurerAction = () => {
                   <label className="block text-sm font-semibold text-gray-700 mb-1.5">One-Time Password (OTP) <span className="text-red-500">*</span></label>
                   <input type="text" value={otp} onChange={e => setOtp(e.target.value.replace(/\D/g,'').slice(0,6))}
                     placeholder="Enter 6-digit OTP"
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-center text-2xl font-bold tracking-[0.5em] focus:border-[#001F5B] focus:outline-none"
+                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-center text-2xl font-bold tracking-[0.5em] focus:border-navy focus:outline-none"
                     maxLength={6} required />
                   <button type="button" onClick={handleResendOtp} disabled={resending}
-                    className="mt-2 text-xs text-[#E30613] hover:underline font-medium">
+                    className="mt-2 text-xs text-brand hover:underline font-medium">
                     {resending ? 'Sending...' : 'Resend OTP'}
                   </button>
                 </div>
@@ -150,15 +150,15 @@ const TreasurerAction = () => {
                     <p className="text-sm font-bold text-amber-800">Beneficiary bank details to be confirmed</p>
                     <input type="text" value={bankName} onChange={e => setBankName(e.target.value)}
                       placeholder="Bank name (e.g. UBA, Access Bank)"
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-[#001F5B] focus:outline-none" />
+                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-navy focus:outline-none" />
                     <input type="text" value={bankAcct} onChange={e => setBankAcct(e.target.value.replace(/\D/g,'').slice(0,10))}
                       placeholder="Account number"
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-[#001F5B] focus:outline-none" />
+                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-navy focus:outline-none" />
                   </div>
                 )}
                 {desk && (
-                  <p className="text-xs font-semibold text-[#001F5B]">
-                    The payment instruction will be sent to the <span className="text-[#E30613]">{desk}</span> desk.
+                  <p className="text-xs font-semibold text-navy">
+                    The payment instruction will be sent to the <span className="text-brand">{desk}</span> desk.
                     {isUba && ' (UBA beneficiaries are always paid from UBA.)'}
                     {isZenith && ' (Zenith beneficiaries are always paid from Zenith.)'}
                     {!isUba && !isZenith && isLarge && ' (Payments to other banks above ₦100,000 go through UBA.)'}
@@ -170,14 +170,14 @@ const TreasurerAction = () => {
                   <label className="block text-sm font-semibold text-gray-700 mb-1.5">Bank Reference Number</label>
                   <input type="text" value={bankRef} onChange={e => setBankRef(e.target.value)}
                     placeholder="Bank transaction reference"
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-[#001F5B] focus:outline-none" />
+                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-navy focus:outline-none" />
                 </div>
 
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-1.5">Note (optional)</label>
                   <textarea value={note} onChange={e => setNote(e.target.value)} rows={2}
                     placeholder="Any additional notes about this payment..."
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-[#001F5B] focus:outline-none resize-none" />
+                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-navy focus:outline-none resize-none" />
                 </div>
 
                 <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-xs text-amber-800">

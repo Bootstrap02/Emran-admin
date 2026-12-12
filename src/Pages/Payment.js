@@ -3,18 +3,26 @@
 // src/pages/ConfirmedPayments.jsx
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FiCheckCircle, FiXCircle, FiMessageSquare } from 'react-icons/fi';
+import { FiCheckCircle, FiXCircle, FiMessageSquare, FiFileText, FiExternalLink, FiX } from 'react-icons/fi';
 import axios from "axios";
 import useDataRefresh from '../Hooks/useDataRefresh';
 import { AUTHORIZED_ACCOUNT_DUES_ADMIN_IDS } from './User';
+import { notify } from '../Utils/notify';
 
 
 const API = 'https://emran-backend.onrender.com/mobilcreateadmin';
+
+// A pending request can carry a receipt (image or PDF on Cloudinary), a 6-digit code, or both.
+// Older requests only have the code, so every field is optional.
+const isPdfReceipt = (p) => p.receiptKind === 'pdf' || /\.pdf($|\?)/i.test(p.receiptUrl || '');
+// Small Cloudinary thumbnail for images in the table; the full-size image opens in the viewer.
+const thumbUrl = (url) => (url ? url.replace('/upload/', '/upload/w_160,h_160,c_fill,q_auto/') : url);
 
 export const ConfirmedPayments = () => {
   const [payments, setPayments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [viewing, setViewing] = useState(null);   // the payment whose receipt is open in the viewer
   const navigate = useNavigate();
 
   // const approveCurrentPayment = 'https://emran-backend.onrender.com/mobilcreateadmin/approvepayment';
@@ -68,7 +76,7 @@ export const ConfirmedPayments = () => {
       // payment.year === false/undefined means this is first-time membership payment (current year)
       const url = payment.year ? `${API}/approvenextpayment` : `${API}/approvepayment`;
       const response = await axios.put(url, { userId: payment.userId });
-      alert(response.data.message || `Payment confirmed for ${payment.fullname}`);
+      notify(response.data.message || `Payment confirmed for ${payment.fullname}`);
       if (response.data.requestRemoved) {
         // Payment was already recorded (manual update) — the server deleted the request, so drop the row
         setPayments(prev => prev.filter(p => p.userId !== payment.userId));
@@ -83,12 +91,12 @@ export const ConfirmedPayments = () => {
       const errRes = err.response;
       console.error('Confirm error:', errRes?.data || err.message);
       if (errRes?.status === 400) {
-        alert(errRes.data?.message || `Payment for ${payment.fullname} was rejected or already recorded.`);
+        notify(errRes.data?.message || `Payment for ${payment.fullname} was rejected or already recorded.`);
         setPayments(prev => prev.map(p =>
           p.userId === payment.userId ? { ...p, status: 'Already Recorded' } : p
         ));
       } else {
-        alert(errRes?.data?.message || 'Failed to confirm payment');
+        notify(errRes?.data?.message || 'Failed to confirm payment');
       }
     }
   };
@@ -104,14 +112,14 @@ export const ConfirmedPayments = () => {
         { userId: payment.userId }
       );
 
-      alert(response.data.message || `Payment rejected for ${payment.fullname}`);
+      notify(response.data.message || `Payment rejected for ${payment.fullname}`);
 
       // Remove from UI + cache
       setPayments(prev => prev.filter(p => p.userId !== payment.userId));
       dropFromCache(payment.userId);
     } catch (err) {
       console.error('Reject error:', err.response?.data || err.message);
-      alert(err.response?.data?.message || 'Failed to reject payment');
+      notify(err.response?.data?.message || 'Failed to reject payment');
     }
   };
   
@@ -119,17 +127,17 @@ export const ConfirmedPayments = () => {
     try {
       // This sends the welcome instructions email (after signup approval)
       const response = await axios.post(`${API}/resendwelcomeemail`, { id: payment.userId || payment._id });
-      alert(response.data.message || 'welcome email resent successfully!');
+      notify(response.data.message || 'welcome email resent successfully!');
     } catch (err) {
       console.error('Resend welcome email error:', err.response?.data || err.message);
-      alert(err.response?.data?.message || 'Failed to resend welcome email');
+      notify(err.response?.data?.message || 'Failed to resend welcome email');
     }
   };
 
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-2xl text-[#001F5B] animate-pulse">Loading confirmed payments...</div>
+        <div className="text-2xl text-navy animate-pulse">Loading confirmed payments...</div>
       </div>
     );
   }
@@ -146,7 +154,7 @@ export const ConfirmedPayments = () => {
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-[#001F5B] mb-4">
+          <h1 className="text-4xl md:text-5xl font-extrabold text-navy mb-4">
             Confirmed Payments
           </h1>
           <p className="text-xl text-gray-600">
@@ -157,12 +165,12 @@ export const ConfirmedPayments = () => {
         <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gradient-to-r from-[#001F5B] to-[#0A3D6B] text-white">
+              <thead className="bg-gradient-to-r from-navy to-navy-light text-white">
                 <tr>
                   <th className="px-6 py-5 text-left text-lg font-semibold">Full Name</th>
                   <th className="px-6 py-5 text-left text-lg font-semibold">Email</th>
                   <th className="px-6 py-5 text-left text-lg font-semibold">Phone</th>
-                  <th className="px-6 py-5 text-left text-lg font-semibold">Payment Token</th>
+                  <th className="px-6 py-5 text-left text-lg font-semibold">Payment Proof</th>
                   <th className="px-6 py-5 text-left text-lg font-semibold">Request Time</th>
                   <th className="px-6 py-5 text-center text-lg font-semibold">Actions</th>
                 </tr>
@@ -170,7 +178,7 @@ export const ConfirmedPayments = () => {
               <tbody className="bg-white divide-y divide-gray-200">
                 {payments.length === 0 ? (
                   <tr>
-                    <td colSpan="8" className="px-6 py-16 text-center text-gray-500 text-xl">
+                    <td colSpan="6" className="px-6 py-16 text-center text-gray-500 text-xl">
                       No confirmed payments yet
                     </td>
                   </tr>
@@ -180,7 +188,38 @@ export const ConfirmedPayments = () => {
                       <td className="px-6 py-6 whitespace-nowrap font-medium text-gray-900">{payment.fullname}</td>
                       <td className="px-6 py-6 whitespace-nowrap text-gray-600">{payment.email}</td>
                       <td className="px-6 py-6 whitespace-nowrap text-gray-600">{payment.phone}</td>
-                      <td className="px-6 py-6 whitespace-nowrap text-gray-700 font-medium">{payment.paymentToken}</td>
+                      <td className="px-6 py-6 text-gray-700 font-medium">
+                        <div className="flex items-center gap-4">
+                          {payment.receiptUrl && (isPdfReceipt(payment) ? (
+                            <a
+                              href={payment.receiptUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex flex-col items-center justify-center w-20 h-20 rounded-lg border border-gray-200 bg-gray-50 text-navy hover:bg-gray-100 transition"
+                              title="Open PDF receipt"
+                            >
+                              <FiFileText className="text-3xl" />
+                              <span className="text-xs font-semibold mt-1">View PDF</span>
+                            </a>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setViewing(payment)}
+                              className="w-20 h-20 rounded-lg overflow-hidden border border-gray-200 hover:ring-2 hover:ring-brand transition"
+                              title="View receipt"
+                            >
+                              <img src={thumbUrl(payment.receiptUrl)} alt={`Receipt from ${payment.fullname}`} className="w-full h-full object-cover" loading="lazy" />
+                            </button>
+                          ))}
+                          {payment.paymentToken && (
+                            <div className="whitespace-nowrap">
+                              <span className="block text-xs uppercase tracking-wide text-gray-400">Code</span>
+                              <span className="font-mono text-lg">{payment.paymentToken}</span>
+                            </div>
+                          )}
+                          {!payment.receiptUrl && !payment.paymentToken && <span className="text-gray-400">—</span>}
+                        </div>
+                      </td>
                       <td className="px-6 py-6 whitespace-nowrap text-gray-600">
                         {new Date(payment.requestedAt).toLocaleString('en-GB', {
                           day: 'numeric',
@@ -230,6 +269,59 @@ export const ConfirmedPayments = () => {
           </div>
         </div>
       </div>
+
+      {/* Receipt viewer: see the full receipt, then confirm or reject right here */}
+      {viewing && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+          onClick={() => setViewing(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[92vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-start justify-between gap-4 p-5 border-b border-gray-200">
+              <div>
+                <h2 className="text-xl font-bold text-navy">{viewing.fullname}</h2>
+                <p className="text-sm text-gray-500">
+                  {viewing.email} &middot; {viewing.phone}
+                  {viewing.paymentToken ? <> &middot; Code <span className="font-mono">{viewing.paymentToken}</span></> : null}
+                </p>
+              </div>
+              <button type="button" onClick={() => setViewing(null)} className="p-2 rounded-full hover:bg-gray-100" aria-label="Close">
+                <FiX className="text-2xl" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-auto bg-gray-100 p-3">
+              <img src={viewing.receiptUrl} alt={`Receipt from ${viewing.fullname}`} className="mx-auto max-w-full h-auto rounded" />
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 p-5 border-t border-gray-200">
+              <a href={viewing.receiptUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-navy font-semibold hover:underline">
+                <FiExternalLink /> Open full size
+              </a>
+              {canConfirmPayments ? (
+                <div className="flex gap-3">
+                  <button
+                    type="button"
+                    onClick={async () => { const p = viewing; setViewing(null); await handleReject(p); }}
+                    className="px-6 py-3 rounded-xl bg-red-600 text-white font-bold hover:bg-red-700 transition inline-flex items-center gap-2"
+                  >
+                    <FiXCircle /> Reject
+                  </button>
+                  <button
+                    type="button"
+                    onClick={async () => { const p = viewing; setViewing(null); await handleConfirm(p); }}
+                    className="px-6 py-3 rounded-xl bg-green-600 text-white font-bold hover:bg-green-700 transition inline-flex items-center gap-2"
+                  >
+                    <FiCheckCircle /> Confirm
+                  </button>
+                </div>
+              ) : (
+                <span className="text-xs font-semibold text-gray-400">Only the Super Admin, Treasurer and President can confirm payments</span>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
@@ -270,12 +362,12 @@ export const AllPayments = () => {
     if (!window.confirm('Confirm this payment?')) return;
     try {
       // await axios.put(`/api/admin/payments/${paymentId}/confirm`);
-      alert(`Payment ${paymentId} confirmed`);
+      notify(`Payment ${paymentId} confirmed`);
       setPayments(prev =>
         prev.map(p => p._id === paymentId ? { ...p, status: 'Confirmed' } : p)
       );
     } catch (err) {
-      alert('Failed to confirm payment');
+      notify('Failed to confirm payment');
     }
   };
 
@@ -283,19 +375,19 @@ export const AllPayments = () => {
     if (!window.confirm('Reject this payment?')) return;
     try {
       // await axios.put(`/api/admin/payments/${paymentId}/reject`);
-      alert(`Payment ${paymentId} rejected`);
+      notify(`Payment ${paymentId} rejected`);
       setPayments(prev =>
         prev.map(p => p._id === paymentId ? { ...p, status: 'Rejected' } : p)
       );
     } catch (err) {
-      alert('Failed to reject payment');
+      notify('Failed to reject payment');
     }
   };
 
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-2xl text-[#001F5B] animate-pulse">Loading payment records...</div>
+        <div className="text-2xl text-navy animate-pulse">Loading payment records...</div>
       </div>
     );
   }
@@ -313,7 +405,7 @@ export const AllPayments = () => {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-[#001F5B] mb-4">
+          <h1 className="text-4xl md:text-5xl font-extrabold text-navy mb-4">
             All Processed Payments
           </h1>
           <p className="text-xl text-gray-600">
@@ -325,7 +417,7 @@ export const AllPayments = () => {
         <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gradient-to-r from-[#001F5B] to-[#0A3D6B] text-white">
+              <thead className="bg-gradient-to-r from-navy to-navy-light text-white">
                 <tr>
                   <th className="px-6 py-5 text-left text-lg font-semibold">Name</th>
                   <th className="px-6 py-5 text-left text-lg font-semibold">Email</th>

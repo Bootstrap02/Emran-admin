@@ -65,7 +65,7 @@ const usersRes = await axios.get('https://emran-backend.onrender.com/mobilcreate
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#001F5B] via-[#001845] to-[#0A3D6B] flex items-center justify-center px-4">
+    <div className="min-h-screen bg-gradient-to-br from-navy via-navy-dark to-navy-light flex items-center justify-center px-4">
       <div className="w-full max-w-md">
         {/* Logo & Title */}
         <div className="text-center mb-12 ">
@@ -104,7 +104,7 @@ const usersRes = await axios.get('https://emran-backend.onrender.com/mobilcreate
                 placeholder="Admin Email"
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full px-6 py-4 bg-white/20 border border-white/30 rounded-2xl text-white placeholder-gray-300 focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition"
+                className="w-full px-6 py-4 bg-white/20 border border-white/30 rounded-2xl text-white placeholder-gray-300 focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition"
                 required
                 autoFocus
               />
@@ -118,7 +118,7 @@ const usersRes = await axios.get('https://emran-backend.onrender.com/mobilcreate
                 placeholder="Password"
                 value={formData.password}
                 onChange={handleChange}
-                className="w-full px-6 py-4 bg-white/20 border border-white/30 rounded-2xl text-white placeholder-gray-300 focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition pr-12"
+                className="w-full px-6 py-4 bg-white/20 border border-white/30 rounded-2xl text-white placeholder-gray-300 focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition pr-12"
                 required
               />
               <button
@@ -137,7 +137,7 @@ const usersRes = await axios.get('https://emran-backend.onrender.com/mobilcreate
               className={`w-full py-5 rounded-2xl font-bold text-xl transition-all transform ${
                 loading 
                   ? 'bg-gray-600 cursor-not-allowed' 
-                  : 'bg-[#E30613] hover:bg-[#c20511] hover:scale-105 shadow-lg'
+                  : 'bg-brand hover:bg-brand-dark hover:scale-105 shadow-lg'
               } text-white flex items-center justify-center gap-3`}
             >
               {loading ? (

@@ -154,8 +154,8 @@ const MilestoneBirthdays = () => {
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-1">
-          <FiGift className="text-[#E30613] text-3xl" />
-          <h1 className="text-3xl font-extrabold text-[#001F5B]">Milestone Birthday Payments</h1>
+          <FiGift className="text-brand text-3xl" />
+          <h1 className="text-3xl font-extrabold text-navy">Milestone Birthday Payments</h1>
         </div>
         <p className="text-gray-500 text-sm">
           Scans for EMRAN members celebrating a milestone birthday (70, 80, 90, or 100) this week.
@@ -164,16 +164,16 @@ const MilestoneBirthdays = () => {
       </div>
 
       {/* Week range banner */}
-      <div className="bg-[#001F5B]/5 border border-[#001F5B]/20 rounded-2xl px-6 py-4 mb-6 flex items-center justify-between flex-wrap gap-3">
+      <div className="bg-navy/5 border border-navy/20 rounded-2xl px-6 py-4 mb-6 flex items-center justify-between flex-wrap gap-3">
         <div>
           <p className="text-xs font-bold text-gray-400 uppercase tracking-wide mb-0.5">Current Week</p>
-          <p className="font-bold text-[#001F5B] text-sm">
+          <p className="font-bold text-navy text-sm">
             {fmtDate(sunday)} — {fmtDate(saturday)}
           </p>
         </div>
         <div className="text-right">
           <p className="text-xs text-gray-400">Milestone ages</p>
-          <p className="font-bold text-[#001F5B] text-sm">70 · 80 · 90 · 100</p>
+          <p className="font-bold text-navy text-sm">70 · 80 · 90 · 100</p>
         </div>
       </div>
 
@@ -205,7 +205,7 @@ const MilestoneBirthdays = () => {
       {/* Results */}
       {scanned && members.length > 0 && (
         <div className="bg-white rounded-2xl shadow-lg overflow-hidden mb-6">
-          <div className="bg-[#001F5B] px-6 py-4 flex items-center justify-between">
+          <div className="bg-navy px-6 py-4 flex items-center justify-between">
             <h2 className="text-white font-bold text-lg">
               {members.length} Milestone Birthday Member{members.length > 1 ? 's' : ''} Found
             </h2>
@@ -218,11 +218,11 @@ const MilestoneBirthdays = () => {
             {members.map((m, i) => (
               <div key={i} className="px-6 py-5 flex items-center justify-between flex-wrap gap-3">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-[#E30613]/10 flex items-center justify-center font-bold text-[#E30613] text-lg flex-shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-brand/10 flex items-center justify-center font-bold text-brand text-lg flex-shrink-0">
                     {m.age}
                   </div>
                   <div>
-                    <p className="font-bold text-[#001F5B]">{m.name}</p>
+                    <p className="font-bold text-navy">{m.name}</p>
                     <p className="text-xs text-gray-500 mt-0.5">
                       Birthday: {fmtDate(m.birthday)} · {m.email}
                     </p>
@@ -262,14 +262,14 @@ const MilestoneBirthdays = () => {
         <div className="bg-white rounded-2xl shadow-lg p-6">
           <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
             <div>
-              <p className="font-bold text-[#001F5B] text-lg">Ready to Submit</p>
+              <p className="font-bold text-navy text-lg">Ready to Submit</p>
               <p className="text-sm text-gray-500">
                 This will send a payment request to the President for {members.length} member{members.length > 1 ? 's' : ''}.
                 The President will approve or decline, then the same payment flow applies.
               </p>
             </div>
             <div className="text-right">
-              <p className="text-2xl font-extrabold text-[#001F5B]">₦{totalAmount.toLocaleString()}</p>
+              <p className="text-2xl font-extrabold text-navy">₦{totalAmount.toLocaleString()}</p>
               <p className="text-xs text-gray-400">Total amount</p>
             </div>
           </div>

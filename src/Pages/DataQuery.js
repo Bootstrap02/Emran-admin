@@ -28,7 +28,7 @@ const fmtDate = (d) => (d ? new Date(d).toLocaleDateString('en-GB', { day: 'nume
 // Date-only values (birthdays) are UTC calendar days — format in UTC so they never shift with the viewer's time zone
 const fmtDay  = (d) => (d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '—');
 
-const inputCls  = 'w-full px-3 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-[#E30613] focus:border-[#E30613] outline-none bg-white';
+const inputCls  = 'w-full px-3 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-brand focus:border-brand outline-none bg-white';
 
 const Field = ({ label, children }) => (
   <div>
@@ -125,22 +125,22 @@ const DataQuery = () => {
     <div className="min-h-screen bg-gray-50 py-8 px-4">
       <div className="max-w-7xl mx-auto">
 
-        <button onClick={() => navigate(-1)} className="text-sm font-semibold text-[#001F5B] hover:underline mb-4">← Back</button>
-        <h1 className="text-3xl font-extrabold text-[#001F5B] mb-1">Data Query</h1>
+        <button onClick={() => navigate(-1)} className="text-sm font-semibold text-navy hover:underline mb-4">← Back</button>
+        <h1 className="text-3xl font-extrabold text-navy mb-1">Data Query</h1>
         <p className="text-gray-500 mb-6 text-sm">Sort and filter the member database by status, dues, birthdays, retirement and more.</p>
 
         {/* Head-count cards (tap to filter) */}
         {summary && (
           <div className="grid grid-cols-2 md:grid-cols-6 gap-3 mb-6">
-            <button onClick={() => quick('')} className="bg-white rounded-xl shadow p-3 text-left border-t-4 border-[#001F5B]">
+            <button onClick={() => quick('')} className="bg-white rounded-xl shadow p-3 text-left border-t-4 border-navy">
               <p className="text-xs text-gray-500 font-semibold">All</p>
-              <p className="text-2xl font-extrabold text-[#001F5B]">{summary.total}</p>
+              <p className="text-2xl font-extrabold text-navy">{summary.total}</p>
             </button>
             {Object.keys(STATUS_LABELS).map(s => (
               <button key={s} onClick={() => quick(s)}
-                className={`bg-white rounded-xl shadow p-3 text-left border-t-4 ${s === 'deceased' ? 'border-gray-700' : 'border-[#E30613]'}`}>
+                className={`bg-white rounded-xl shadow p-3 text-left border-t-4 ${s === 'deceased' ? 'border-gray-700' : 'border-brand'}`}>
                 <p className="text-xs text-gray-500 font-semibold">{STATUS_LABELS[s]}</p>
-                <p className="text-2xl font-extrabold text-[#001F5B]">{summary[s] || 0}</p>
+                <p className="text-2xl font-extrabold text-navy">{summary[s] || 0}</p>
               </button>
             ))}
           </div>
@@ -217,7 +217,7 @@ const DataQuery = () => {
             </Field>
           </div>
 
-          <p className="text-xs font-bold text-[#001F5B] uppercase tracking-wide mt-6 mb-2">Family &amp; Next of Kin</p>
+          <p className="text-xs font-bold text-navy uppercase tracking-wide mt-6 mb-2">Family &amp; Next of Kin</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <Field label="Spouse">
               <select value={f.spouse} onChange={set('spouse')} className={inputCls}>
@@ -249,7 +249,7 @@ const DataQuery = () => {
             </Field>
           </div>
 
-          <button type="button" onClick={() => setShowAdv(v => !v)} className="mt-4 text-xs font-bold text-[#E30613] hover:underline">
+          <button type="button" onClick={() => setShowAdv(v => !v)} className="mt-4 text-xs font-bold text-brand hover:underline">
             {showAdv ? '− Fewer filters' : '+ More filters'}
           </button>
 
@@ -296,7 +296,7 @@ const DataQuery = () => {
 
           <div className="flex gap-3 flex-wrap mt-5">
             <button type="submit" disabled={loading}
-              className="px-6 py-3 bg-[#001F5B] text-white rounded-xl font-bold text-sm hover:bg-[#0A3D6B] transition disabled:opacity-60">
+              className="px-6 py-3 bg-navy text-white rounded-xl font-bold text-sm hover:bg-navy-light transition disabled:opacity-60">
               {loading ? 'Searching...' : 'Run Query'}
             </button>
             <button type="button" onClick={reset}
@@ -305,7 +305,7 @@ const DataQuery = () => {
             </button>
             {users.length > 0 && (
               <button type="button" onClick={downloadCsv}
-                className="px-6 py-3 bg-[#E30613] text-white rounded-xl font-bold text-sm hover:bg-[#c20511] transition">
+                className="px-6 py-3 bg-brand text-white rounded-xl font-bold text-sm hover:bg-brand-dark transition">
                 Download CSV
               </button>
             )}
@@ -318,7 +318,7 @@ const DataQuery = () => {
         {result && (
           <>
             <p className="text-sm text-gray-600 mb-3">
-              <strong className="text-[#001F5B]">{result.total}</strong> result{result.total !== 1 ? 's' : ''}
+              <strong className="text-navy">{result.total}</strong> result{result.total !== 1 ? 's' : ''}
               {result.truncated && ` (showing first ${users.length})`}
             </p>
 
@@ -329,7 +329,7 @@ const DataQuery = () => {
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="bg-[#001F5B] text-white">
+                      <tr className="bg-navy text-white">
                         {['Name', 'Status', 'Email', 'Phone', 'Date of Birth', 'Age', 'Retired', 'Spouse', 'Next of Kin', 'Beneficiary', `Dues ${result.duesYear}`, 'Reg. Fee', ''].map(h => (
                           <th key={h} className="px-4 py-3 text-left text-xs font-bold whitespace-nowrap">{h}</th>
                         ))}
@@ -338,7 +338,7 @@ const DataQuery = () => {
                     <tbody>
                       {users.map((u, i) => (
                         <tr key={u._id} className={`border-b border-gray-50 ${i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}`}>
-                          <td className="px-4 py-3 font-semibold text-[#001F5B] min-w-[160px]">{u.fullname}</td>
+                          <td className="px-4 py-3 font-semibold text-navy min-w-[160px]">{u.fullname}</td>
                           <td className="px-4 py-3">{roleBadge(u.role)}</td>
                           <td className="px-4 py-3 text-gray-500 text-xs">{u.email}</td>
                           <td className="px-4 py-3 text-gray-600 whitespace-nowrap">{u.phone || '—'}</td>
@@ -359,7 +359,7 @@ const DataQuery = () => {
                             </span>
                           </td>
                           <td className="px-4 py-3">
-                            <button onClick={() => navigate(`/useredit/${u._id}`)} className="text-xs font-bold text-[#E30613] hover:underline">Edit</button>
+                            <button onClick={() => navigate(`/useredit/${u._id}`)} className="text-xs font-bold text-brand hover:underline">Edit</button>
                           </td>
                         </tr>
                       ))}

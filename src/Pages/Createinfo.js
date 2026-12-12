@@ -69,9 +69,9 @@ export const CreateNotification = () => {
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4">
       <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl p-10">
-        <h1 className="text-4xl font-bold text-[#001F5B] mb-3 text-center">Create New Notification</h1>
+        <h1 className="text-4xl font-bold text-navy mb-3 text-center">Create New Notification</h1>
         <p className="text-center text-gray-500 text-sm mb-8 flex items-center justify-center gap-2">
-          <FiBell className="text-[#E30613]" /> Saving will send a browser push to all subscribed members.
+          <FiBell className="text-brand" /> Saving will send a browser push to all subscribed members.
         </p>
         {feedback && (
           <div className={`mb-6 p-5 rounded-xl font-medium text-center flex items-center justify-center gap-2 ${
@@ -85,17 +85,17 @@ export const CreateNotification = () => {
             <label className="block text-lg font-medium text-gray-700 mb-2">Notification Title</label>
             <input type="text" value={title} onChange={e => setTitle(e.target.value)}
               placeholder="e.g., Dues Reminder"
-              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition" required />
+              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition" required />
           </div>
           <div>
             <label className="block text-lg font-medium text-gray-700 mb-2">Message Content</label>
             <textarea value={content} onChange={e => setContent(e.target.value)}
               placeholder="Write the notification message here..." rows="6"
-              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition resize-none" required />
+              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition resize-none" required />
           </div>
           <button type="submit" disabled={loading}
             className={`w-full py-5 rounded-xl text-white font-bold text-xl transition flex items-center justify-center gap-3 ${
-              loading ? 'bg-gray-500 cursor-not-allowed' : 'bg-[#E30613] hover:bg-[#c20511]'}`}>
+              loading ? 'bg-gray-500 cursor-not-allowed' : 'bg-brand hover:bg-brand-dark'}`}>
             {loading ? <><FiLoader className="animate-spin text-2xl" /> Creating...</> : 'Create & Send Notification'}
           </button>
         </form>
@@ -229,7 +229,7 @@ const ImageUploader = ({ images, onChange }) => {
         ))}
         {images.length < 4 && (
           <button type="button" onClick={() => ref.current?.click()}
-            className="aspect-square rounded-xl border-2 border-dashed border-gray-300 flex flex-col items-center justify-center text-gray-400 hover:border-[#E30613] hover:text-[#E30613] transition bg-gray-50">
+            className="aspect-square rounded-xl border-2 border-dashed border-gray-300 flex flex-col items-center justify-center text-gray-400 hover:border-brand hover:text-brand transition bg-gray-50">
             <span className="text-2xl mb-1">+</span>
             <span className="text-xs">Add Photo</span>
           </button>
@@ -306,7 +306,7 @@ const TemplateModal = ({ template, adminId, onClose, onSuccess }) => {
     } finally { setLoading(false); }
   };
 
-  const inputCls = "w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-[#E30613] focus:outline-none transition";
+  const inputCls = "w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-brand focus:outline-none transition";
 
   return (
     <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center px-4 py-6 overflow-y-auto">
@@ -316,7 +316,7 @@ const TemplateModal = ({ template, adminId, onClose, onSuccess }) => {
           <div className="flex items-center gap-3">
             <span className="text-3xl">{template.emoji}</span>
             <div>
-              <h2 className="text-2xl font-extrabold text-[#001F5B]">{template.label}</h2>
+              <h2 className="text-2xl font-extrabold text-navy">{template.label}</h2>
               <p className="text-sm text-gray-500">{template.desc}</p>
             </div>
           </div>
@@ -382,7 +382,7 @@ export const CreateNewsevent = () => {
     <div className="min-h-screen bg-gray-50 py-10 px-4">
       <div className="max-w-5xl mx-auto">
         <div className="mb-10 text-center">
-          <h1 className="text-4xl font-extrabold text-[#001F5B] mb-2">Create News & Event</h1>
+          <h1 className="text-4xl font-extrabold text-navy mb-2">Create News & Event</h1>
           <p className="text-gray-500 text-lg">Choose a template to get started. Each template auto-generates the message.</p>
         </div>
         {successMsg && (
@@ -452,7 +452,7 @@ export const CreateAlert = () => {
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4">
       <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl p-10">
-        <h1 className="text-4xl font-bold text-[#001F5B] mb-8 text-center">Create New Alert</h1>
+        <h1 className="text-4xl font-bold text-navy mb-8 text-center">Create New Alert</h1>
         {feedback && (
           <div className={`mb-6 p-5 rounded-xl font-medium text-center ${
             feedback.type === 'success' ? 'bg-green-100 text-green-800 border border-green-300' : 'bg-red-100 text-red-800 border border-red-300'
@@ -463,17 +463,17 @@ export const CreateAlert = () => {
             <label className="block text-lg font-medium text-gray-700 mb-2">Alert Title</label>
             <input type="text" value={title} onChange={e => setTitle(e.target.value)}
               placeholder="e.g., Urgent: Dues Deadline"
-              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition" required />
+              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition" required />
           </div>
           <div>
             <label className="block text-lg font-medium text-gray-700 mb-2">Message Content</label>
             <textarea value={content} onChange={e => setContent(e.target.value)}
               placeholder="Write the alert message here..." rows="6"
-              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition resize-none" required />
+              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition resize-none" required />
           </div>
           <button type="submit" disabled={loading}
             className={`w-full py-5 rounded-xl text-white font-bold text-xl transition ${
-              loading ? 'bg-gray-500 cursor-not-allowed' : 'bg-[#E30613] hover:bg-[#c20511]'}`}>
+              loading ? 'bg-gray-500 cursor-not-allowed' : 'bg-brand hover:bg-brand-dark'}`}>
             {loading ? 'Creating...' : 'Create Alert'}
           </button>
         </form>
@@ -615,12 +615,12 @@ export const CreateElection = () => {
     } finally { setLoading(false); }
   };
 
-  const inputCls = "w-full px-4 py-3.5 border border-gray-300 rounded-xl text-base focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition";
+  const inputCls = "w-full px-4 py-3.5 border border-gray-300 rounded-xl text-base focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition";
 
   return (
     <div className="min-h-screen bg-gray-50 py-6 px-3 sm:py-12 sm:px-4">
       <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl p-4 sm:p-10">
-        <h1 className="text-2xl sm:text-4xl font-bold text-[#001F5B] mb-2 text-center">Create Election</h1>
+        <h1 className="text-2xl sm:text-4xl font-bold text-navy mb-2 text-center">Create Election</h1>
         <p className="text-center text-gray-500 text-sm mb-6 sm:mb-8">
           Define the election, add positions, and assign candidates from existing EMRAN members.
         </p>
@@ -660,9 +660,9 @@ export const CreateElection = () => {
           {/* Positions + Candidates */}
           <div>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-              <h3 className="text-lg font-bold text-[#001F5B]">Positions & Candidates</h3>
+              <h3 className="text-lg font-bold text-navy">Positions & Candidates</h3>
               <button type="button" onClick={addPosition}
-                className="flex items-center justify-center gap-2 text-sm font-semibold text-[#001F5B] border-2 border-[#001F5B] px-4 py-3 rounded-xl hover:bg-[#001F5B] hover:text-white transition w-full sm:w-auto">
+                className="flex items-center justify-center gap-2 text-sm font-semibold text-navy border-2 border-navy px-4 py-3 rounded-xl hover:bg-navy hover:text-white transition w-full sm:w-auto">
                 <FiPlus /> Add Position
               </button>
             </div>
@@ -672,12 +672,12 @@ export const CreateElection = () => {
                 <div key={pi} className="bg-gray-50 rounded-2xl p-3 sm:p-5 border border-gray-200">
                   {/* Position title row */}
                   <div className="flex items-center gap-2 sm:gap-3 mb-4">
-                    <div className="w-7 h-7 rounded-full bg-[#001F5B] text-white text-xs font-bold flex items-center justify-center flex-shrink-0">
+                    <div className="w-7 h-7 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center flex-shrink-0">
                       {pi + 1}
                     </div>
                     <input value={pos.title} onChange={e => setPosTitle(pi, e.target.value)}
                       placeholder="Position title e.g. President"
-                      className="flex-1 min-w-0 px-3 sm:px-4 py-3 border-2 border-gray-200 rounded-xl text-sm font-semibold focus:border-[#E30613] focus:outline-none" />
+                      className="flex-1 min-w-0 px-3 sm:px-4 py-3 border-2 border-gray-200 rounded-xl text-sm font-semibold focus:border-brand focus:outline-none" />
                     {positions.length > 1 && (
                       <button type="button" onClick={() => removePosition(pi)}
                         className="text-red-500 hover:text-red-700 p-2 flex-shrink-0">
@@ -703,7 +703,7 @@ export const CreateElection = () => {
                                 onFocus={() => setOpenDropdown(searchKey)}
                                 onBlur={() => setTimeout(() => setOpenDropdown(null), 150)}
                                 placeholder="Search member name or email... *"
-                                className="w-full px-3 py-3 border border-gray-200 rounded-lg text-sm focus:border-[#E30613] focus:outline-none" />
+                                className="w-full px-3 py-3 border border-gray-200 rounded-lg text-sm focus:border-brand focus:outline-none" />
                               {suggestions.length > 0 && (
                                 <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-gray-200 rounded-xl shadow-xl z-30 max-h-56 overflow-y-auto">
                                   {suggestions.map(u => (
@@ -713,7 +713,7 @@ export const CreateElection = () => {
                                       className="w-full text-left px-4 py-3 hover:bg-gray-50 flex items-center gap-3 text-sm border-b border-gray-50 last:border-0">
                                       {getProfilePhoto(u)
                                         ? <img src={getProfilePhoto(u)} alt={u.fullname} className="w-8 h-8 rounded-full object-cover flex-shrink-0 border border-gray-200" />
-                                        : <div className="w-8 h-8 rounded-full bg-[#001F5B]/10 flex items-center justify-center text-xs font-bold text-[#001F5B] flex-shrink-0">
+                                        : <div className="w-8 h-8 rounded-full bg-navy/10 flex items-center justify-center text-xs font-bold text-navy flex-shrink-0">
                                             {u.fullname?.charAt(0)}
                                           </div>
                                       }
@@ -746,18 +746,18 @@ export const CreateElection = () => {
                               <input value={c.photo}
                                 onChange={e => setCandField(pi, ci, 'photo', e.target.value)}
                                 placeholder={c.userId ? "Photo auto-filled from profile — edit if needed" : "Photo URL (optional)"}
-                                className="flex-1 px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[#E30613] focus:outline-none" />
+                                className="flex-1 px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-brand focus:outline-none" />
                             </div>
                             <input value={c.manifesto}
                               onChange={e => setCandField(pi, ci, 'manifesto', e.target.value)}
                               placeholder="Brief manifesto (optional)"
-                              className="px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[#E30613] focus:outline-none" />
+                              className="px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-brand focus:outline-none" />
                           </div>
                         </div>
                       );
                     })}
                     <button type="button" onClick={() => addCandidate(pi)}
-                      className="text-sm text-[#E30613] font-semibold flex items-center gap-1 hover:underline py-2">
+                      className="text-sm text-brand font-semibold flex items-center gap-1 hover:underline py-2">
                       <FiPlus className="text-xs" /> Add Candidate
                     </button>
                   </div>
@@ -768,7 +768,7 @@ export const CreateElection = () => {
 
           <button type="submit" disabled={loading}
             className={`w-full py-4 sm:py-5 rounded-xl text-white font-bold text-lg sm:text-xl transition flex items-center justify-center gap-3 ${
-              loading ? 'bg-gray-500 cursor-not-allowed' : 'bg-[#001F5B] hover:bg-[#0A3D6B]'}`}>
+              loading ? 'bg-gray-500 cursor-not-allowed' : 'bg-navy hover:bg-navy-light'}`}>
             {loading ? <><FiLoader className="animate-spin" /> Creating Election...</> : 'Create Election'}
           </button>
         </form>
@@ -795,16 +795,16 @@ export const ResultsPage = () => {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <div className="text-center py-12 text-[#001F5B] animate-pulse">Loading results...</div>;
+  if (loading) return <div className="text-center py-12 text-navy animate-pulse">Loading results...</div>;
 
   return (
     <div className="max-w-4xl mx-auto p-6">
-      <h1 className="text-3xl font-bold text-[#001F5B] mb-8">Election Results</h1>
+      <h1 className="text-3xl font-bold text-navy mb-8">Election Results</h1>
       {elections.length === 0 && <p className="text-gray-500">No elections found.</p>}
       {elections.map(el => (
         <div key={el._id} className="bg-white rounded-2xl shadow-lg p-6 mb-6">
           <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
-            <h2 className="text-xl font-bold text-[#001F5B]">{el.title}</h2>
+            <h2 className="text-xl font-bold text-navy">{el.title}</h2>
             <span className={`text-xs font-bold px-3 py-1 rounded-full ${
               el.status === 'active'            ? 'bg-green-100 text-green-700' :
               el.status === 'results_declared'  ? 'bg-purple-100 text-purple-700' :
@@ -826,7 +826,7 @@ export const ResultsPage = () => {
                   <div key={ci} className="flex items-center justify-between py-1.5 border-b border-gray-100 last:border-0">
                     <div className="flex items-center gap-2">
                       {ci === 0 && el.status === 'results_declared' && (
-                        <span className="text-xs bg-[#E30613] text-white px-2 py-0.5 rounded-full font-bold">WINNER</span>
+                        <span className="text-xs bg-brand text-white px-2 py-0.5 rounded-full font-bold">WINNER</span>
                       )}
                       <span className="text-sm font-semibold text-gray-800">{c.fullName}</span>
                     </div>
@@ -878,11 +878,11 @@ export const AdminManageCandidates = () => {
     }
   };
 
-  if (loading) return <div className="text-center py-12 text-[#001F5B] animate-pulse">Loading elections...</div>;
+  if (loading) return <div className="text-center py-12 text-navy animate-pulse">Loading elections...</div>;
 
   return (
     <div className="max-w-5xl mx-auto p-3 sm:p-6">
-      <h1 className="text-2xl sm:text-3xl font-bold text-[#001F5B] mb-6 sm:mb-8">Manage Elections</h1>
+      <h1 className="text-2xl sm:text-3xl font-bold text-navy mb-6 sm:mb-8">Manage Elections</h1>
       {elections.length === 0 && (
         <div className="bg-white rounded-2xl shadow p-8 sm:p-12 text-center">
           <div className="text-5xl mb-3">🗳️</div>
@@ -900,7 +900,7 @@ export const AdminManageCandidates = () => {
           )}
           <div className="flex items-start justify-between gap-4 flex-wrap mb-4">
             <div className="min-w-0">
-              <h2 className="text-lg sm:text-xl font-bold text-[#001F5B] truncate">{el.title}</h2>
+              <h2 className="text-lg sm:text-xl font-bold text-navy truncate">{el.title}</h2>
               <p className="text-xs sm:text-sm text-gray-400 mt-1">
                 Start: {new Date(el.startDate).toLocaleString('en-GB', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' })}
                 &nbsp;· {el.voters?.length || 0} voters · {el.positions.length} position{el.positions.length !== 1 ? 's' : ''}
@@ -964,7 +964,7 @@ export const AdminManageCandidates = () => {
             {el.status === 'ended' && (
               <button
                 onClick={() => doAction('Declare Results', el._id, () => axios.put(`${ELECT_API}/${el._id}/declare-results`))}
-                className="flex items-center gap-2 px-4 py-2.5 bg-[#E30613] text-white rounded-xl text-sm font-semibold hover:bg-[#c20511] transition">
+                className="flex items-center gap-2 px-4 py-2.5 bg-brand text-white rounded-xl text-sm font-semibold hover:bg-brand-dark transition">
                 Declare Results
               </button>
             )}

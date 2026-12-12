@@ -5,6 +5,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { FiDownload, FiRefreshCw, FiCheckCircle, FiXCircle, FiClock, } from 'react-icons/fi';
+import { notify } from '../Utils/notify';
 
 const API = 'https://emran-backend.onrender.com/mobilcreatepayment';
 
@@ -84,7 +85,7 @@ const downloadPDF = (pr) => {
 // Download the UBA payment letter stored in the financial log
 const downloadPaymentLetter = (log) => {
   if (!log.paymentLetter) {
-    alert('Payment letter not available for this transaction.');
+    notify('Payment letter not available for this transaction.');
     return;
   }
   const win = window.open('', '_blank');
@@ -132,10 +133,10 @@ const PaymentLog = () => {
       {/* Header */}
       <div className="flex items-center justify-between mb-8 flex-wrap gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold text-[#001F5B]">Payment Management</h1>
+          <h1 className="text-3xl font-extrabold text-navy">Payment Management</h1>
           <p className="text-gray-500 text-sm mt-1">Track all payment requests and financial transactions</p>
         </div>
-        <button onClick={load} className="flex items-center gap-2 px-5 py-2.5 border-2 border-[#001F5B] text-[#001F5B] rounded-xl text-sm font-semibold hover:bg-[#001F5B] hover:text-white transition">
+        <button onClick={load} className="flex items-center gap-2 px-5 py-2.5 border-2 border-navy text-navy rounded-xl text-sm font-semibold hover:bg-navy hover:text-white transition">
           <FiRefreshCw /> Refresh
         </button>
       </div>
@@ -145,7 +146,7 @@ const PaymentLog = () => {
         {[['requests','Payment Requests'],['log','Financial Log']].map(([key,label]) => (
           <button key={key} onClick={() => setTab(key)}
             className={`px-5 py-2.5 rounded-xl text-sm font-bold transition ${
-              tab === key ? 'bg-[#001F5B] text-white' : 'bg-white text-gray-600 border border-gray-200 hover:border-[#001F5B]/30'
+              tab === key ? 'bg-navy text-white' : 'bg-white text-gray-600 border border-gray-200 hover:border-navy/30'
             }`}>
             {label}
           </button>
@@ -160,7 +161,7 @@ const PaymentLog = () => {
             {['ALL', ...Object.keys(STATUS)].map(s => (
               <button key={s} onClick={() => setFilter(s)}
                 className={`px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition flex-shrink-0 ${
-                  filter === s ? 'bg-[#001F5B] text-white' : 'bg-white text-gray-600 border border-gray-200'
+                  filter === s ? 'bg-navy text-white' : 'bg-white text-gray-600 border border-gray-200'
                 }`}>
                 {s === 'ALL' ? 'All' : STATUS[s]?.label}
               </button>
@@ -168,7 +169,7 @@ const PaymentLog = () => {
           </div>
 
           {loading ? (
-            <div className="text-center py-20 text-[#001F5B] animate-pulse">Loading...</div>
+            <div className="text-center py-20 text-navy animate-pulse">Loading...</div>
           ) : filtered.length === 0 ? (
             <div className="bg-white rounded-2xl shadow p-12 text-center">
               <div className="text-5xl mb-3">📋</div>
@@ -182,14 +183,14 @@ const PaymentLog = () => {
                     onClick={() => setExpanded(expanded === pr._id ? null : pr._id)}>
                     <div className="flex items-center gap-4 min-w-0">
                       <div>
-                        <p className="font-bold text-[#001F5B] text-sm">{pr.requestRef}</p>
+                        <p className="font-bold text-navy text-sm">{pr.requestRef}</p>
                         <p className="text-xs text-gray-400 mt-0.5">
                           {pr.requesterName} · {new Date(pr.createdAt).toLocaleDateString('en-GB')}
                         </p>
                       </div>
                     </div>
                     <div className="flex items-center gap-3 flex-shrink-0 ml-4">
-                      <span className="text-base font-bold text-[#001F5B]">₦{Number(pr.amount).toLocaleString()}</span>
+                      <span className="text-base font-bold text-navy">₦{Number(pr.amount).toLocaleString()}</span>
                       <span className={`text-xs font-bold px-3 py-1 rounded-full ${STATUS[pr.status]?.cls || 'bg-gray-100 text-gray-600'}`}>
                         {STATUS[pr.status]?.label || pr.status}
                       </span>
@@ -237,7 +238,7 @@ const PaymentLog = () => {
 
                       <div className="mt-4 flex gap-3">
                         <button onClick={() => downloadPDF(pr)}
-                          className="flex items-center gap-2 px-4 py-2 bg-[#001F5B] text-white rounded-xl text-xs font-bold hover:bg-[#0A3D6B] transition">
+                          className="flex items-center gap-2 px-4 py-2 bg-navy text-white rounded-xl text-xs font-bold hover:bg-navy-light transition">
                           <FiDownload /> Download PDF
                         </button>
                       </div>
@@ -254,7 +255,7 @@ const PaymentLog = () => {
       {tab === 'log' && (
         <div>
           {loading ? (
-            <div className="text-center py-20 text-[#001F5B] animate-pulse">Loading...</div>
+            <div className="text-center py-20 text-navy animate-pulse">Loading...</div>
           ) : finLog.length === 0 ? (
             <div className="bg-white rounded-2xl shadow p-12 text-center">
               <div className="text-5xl mb-3">💳</div>
@@ -266,7 +267,7 @@ const PaymentLog = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="bg-[#001F5B] text-white">
+                    <tr className="bg-navy text-white">
                       {['Reference','Date','Amount','Beneficiary','Bank','Purpose','Executed By','Bank Ref','Status','Letter'].map(h => (
                         <th key={h} className="px-4 py-3 text-left text-xs font-bold whitespace-nowrap">{h}</th>
                       ))}
@@ -275,9 +276,9 @@ const PaymentLog = () => {
                   <tbody>
                     {finLog.map((log, i) => (
                       <tr key={log._id} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                        <td className="px-4 py-3 font-bold text-[#001F5B] whitespace-nowrap">{log.requestRef}</td>
+                        <td className="px-4 py-3 font-bold text-navy whitespace-nowrap">{log.requestRef}</td>
                         <td className="px-4 py-3 text-gray-600 whitespace-nowrap">{new Date(log.executedAt).toLocaleDateString('en-GB')}</td>
-                        <td className="px-4 py-3 font-bold text-[#001F5B] whitespace-nowrap">₦{Number(log.amount).toLocaleString()}</td>
+                        <td className="px-4 py-3 font-bold text-navy whitespace-nowrap">₦{Number(log.amount).toLocaleString()}</td>
                         <td className="px-4 py-3 text-gray-700">{log.beneficiaryName}</td>
                         <td className="px-4 py-3 text-gray-600">{log.beneficiaryBank}</td>
                         <td className="px-4 py-3 text-gray-600 max-w-xs truncate">{log.purpose}</td>
@@ -292,7 +293,7 @@ const PaymentLog = () => {
                           {log.paymentLetter ? (
                             <button
                               onClick={() => downloadPaymentLetter(log)}
-                              className="flex items-center gap-1 px-3 py-1.5 bg-[#E30613] text-white rounded-lg text-xs font-bold hover:bg-[#c20511] transition whitespace-nowrap">
+                              className="flex items-center gap-1 px-3 py-1.5 bg-brand text-white rounded-lg text-xs font-bold hover:bg-brand-dark transition whitespace-nowrap">
                               <FiDownload className="text-xs" /> UBA Letter
                             </button>
                           ) : (

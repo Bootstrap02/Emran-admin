@@ -106,17 +106,17 @@ const PaymentReview = () => {
 
   if (loading) return (
     <div className="flex items-center justify-center min-h-screen">
-      <div className="animate-pulse text-[#001F5B] text-xl">Loading payment request...</div>
+      <div className="animate-pulse text-navy text-xl">Loading payment request...</div>
     </div>
   );
 
   return (
     <div className="max-w-3xl mx-auto py-8 px-4">
       <div className="mb-6">
-        <p className="text-xs font-bold text-[#E30613] uppercase tracking-widest mb-1">
+        <p className="text-xs font-bold text-brand uppercase tracking-widest mb-1">
           {isSecretary ? 'General Secretary' : 'President'} Review
         </p>
-        <h1 className="text-3xl font-extrabold text-[#001F5B]">
+        <h1 className="text-3xl font-extrabold text-navy">
           {isSecretary ? 'Cold-Eye Validation' : 'Payment Approval'}
         </h1>
         <p className="text-gray-500 text-sm mt-1">
@@ -144,11 +144,11 @@ const PaymentReview = () => {
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center px-4">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-full bg-[#001F5B]/10 flex items-center justify-center flex-shrink-0">
-                <FiShield className="text-[#001F5B] text-2xl" />
+              <div className="w-12 h-12 rounded-full bg-navy/10 flex items-center justify-center flex-shrink-0">
+                <FiShield className="text-navy text-2xl" />
               </div>
               <div>
-                <h3 className="font-extrabold text-[#001F5B] text-lg">Identity Verification</h3>
+                <h3 className="font-extrabold text-navy text-lg">Identity Verification</h3>
                 <p className="text-xs text-gray-500">
                   An OTP has been sent to the EMRAN annuitants mailbox. Please obtain the code from there.
                 </p>
@@ -165,7 +165,7 @@ const PaymentReview = () => {
                 onChange={e => { setOtp(e.target.value.replace(/\D/g,'').slice(0,6)); setOtpError(''); }}
                 placeholder="______"
                 maxLength={6}
-                className="w-full px-4 py-4 border-2 border-gray-200 rounded-xl text-center text-3xl font-bold tracking-[0.6em] focus:border-[#001F5B] focus:outline-none transition"
+                className="w-full px-4 py-4 border-2 border-gray-200 rounded-xl text-center text-3xl font-bold tracking-[0.6em] focus:border-navy focus:outline-none transition"
               />
               {otpError && <p className="text-red-500 text-xs mt-2">{otpError}</p>}
             </div>
@@ -174,7 +174,7 @@ const PaymentReview = () => {
               <label className="block text-sm font-semibold text-gray-700 mb-2">Note (optional)</label>
               <textarea value={note} onChange={e => setNote(e.target.value)} rows={2}
                 placeholder="Any note for your decision..."
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-[#001F5B] focus:outline-none resize-none" />
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-navy focus:outline-none resize-none" />
             </div>
 
             <div className="flex gap-3">
@@ -194,7 +194,7 @@ const PaymentReview = () => {
 
       {pr && (
         <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
-          <div className="bg-[#001F5B] px-8 py-5 flex items-center justify-between">
+          <div className="bg-navy px-8 py-5 flex items-center justify-between">
             <div>
               <p className="text-white/60 text-xs font-semibold uppercase tracking-wide">Payment Request</p>
               <p className="text-white text-xl font-extrabold">{pr.requestRef}</p>
@@ -217,7 +217,7 @@ const PaymentReview = () => {
               ].map(([label, value]) => (
                 <div key={label} className="bg-gray-50 rounded-xl p-4">
                   <p className="text-xs font-bold text-gray-400 uppercase tracking-wide mb-1">{label}</p>
-                  <p className={`text-sm font-semibold text-gray-800 ${label === 'Amount' ? 'text-[#001F5B] text-lg' : ''}`}>{value}</p>
+                  <p className={`text-sm font-semibold text-gray-800 ${label === 'Amount' ? 'text-navy text-lg' : ''}`}>{value}</p>
                 </div>
               ))}
             </div>
@@ -240,7 +240,7 @@ const PaymentReview = () => {
                 <label className="block text-sm font-semibold text-gray-700 mb-1.5">Validation Note (optional)</label>
                 <textarea value={note} onChange={e => setNote(e.target.value)} rows={3}
                   placeholder="Add any observations about this payment..."
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-[#001F5B] focus:outline-none resize-none" />
+                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-navy focus:outline-none resize-none" />
               </div>
             )}
 
@@ -250,7 +250,7 @@ const PaymentReview = () => {
                 <label className="block text-sm font-semibold text-gray-700 mb-1.5">Note (required if declining)</label>
                 <textarea value={note} onChange={e => setNote(e.target.value)} rows={2}
                   placeholder="Reason for your decision..."
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-[#001F5B] focus:outline-none resize-none" />
+                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:border-navy focus:outline-none resize-none" />
               </div>
             )}
 

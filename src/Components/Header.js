@@ -140,17 +140,17 @@ const AdminHeader = () => {
     <>
       {/* Desktop Header */}
       <header className={`hidden lg:block fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled ? 'bg-white shadow-2xl py-3' : 'bg-gradient-to-r from-[#001F5B] to-[#0A3D6B] py-5'
+        scrolled ? 'bg-white/95 backdrop-blur shadow-soft py-3' : 'bg-gradient-to-r from-navy to-navy-light py-4'
       }`}>
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
           {/* Logo */}
           <NavLink to="/firstpage" className="flex items-center gap-4 group">
-            <img src={exxonLogo} alt="EMRAN" className="h-14 rounded-full transition-transform group-hover:scale-110" />
+            <img src={exxonLogo} alt="EMRAN" className="h-12 w-12 rounded-full bg-white object-cover shadow-md ring-2 ring-white/40 transition-transform group-hover:scale-105" />
             <div>
-              <h1 className={`font-extrabold text-2xl ${scrolled ? 'text-[#001F5B]' : 'text-white'}`}>
+              <h1 className={`font-display font-bold text-xl leading-tight ${scrolled ? 'text-navy' : 'text-white'}`}>
                 EMRAN Admin
               </h1>
-              <p className={`text-sm ${scrolled ? 'text-[#E30613]' : 'text-gray-200'}`}>Control Center</p>
+              <p className={`text-sm ${scrolled ? 'text-brand' : 'text-gray-200'}`}>Control Center</p>
             </div>
           </NavLink>
 
@@ -159,11 +159,11 @@ const AdminHeader = () => {
             {navSections.map((section, idx) => (
               <div key={idx} className="relative group">
                 <button className={`font-medium text-base flex items-center gap-2 transition-colors ${
-                  scrolled ? 'text-[#001F5B]' : 'text-white'
-                } hover:text-[#E30613]`}>
+                  scrolled ? 'text-navy' : 'text-white'
+                } hover:text-brand`}>
                   {section.icon} {section.title}
                 </button>
-                <div className="absolute top-full left-0 mt-0 hidden group-hover:block bg-white shadow-2xl rounded-xl min-w-[240px] py-4 border-t-4 border-[#E30613] z-50">
+                <div className="absolute top-full left-0 mt-0 hidden group-hover:block bg-white shadow-2xl rounded-xl min-w-[240px] py-4 border-t-4 border-brand z-50">
                   {section.items.map((item, i) => (
                     <NavLink key={i} to={item.path}
                       className="flex items-center gap-3 px-6 py-3 hover:bg-gray-100 transition-colors text-gray-800 text-sm">
@@ -185,13 +185,13 @@ const AdminHeader = () => {
             </button>
             <a href="https://wa.me/2349069412463?text=Hello%2C%20I%20need%20support%20from%20EMRAN%20Admin"
               target="_blank" rel="noopener noreferrer"
-              className={`transition-colors ${scrolled ? 'text-[#001F5B]' : 'text-white'} hover:text-[#25D366]`}
+              className={`transition-colors ${scrolled ? 'text-navy' : 'text-white'} hover:text-[#25D366]`}
               title="Chat with EMRAN on WhatsApp">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0012.04 2zm0 18.13h-.01c-1.48 0-2.94-.4-4.21-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 01-1.26-4.36c0-4.54 3.7-8.24 8.27-8.24 2.21 0 4.28.86 5.84 2.42a8.17 8.17 0 012.42 5.83c0 4.55-3.7 8.25-8.26 8.25zm4.53-6.18c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.24-.64.81-.78.97-.14.17-.29.19-.53.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.16 0-.43.06-.66.31-.23.24-.86.85-.86 2.07 0 1.22.89 2.39 1.01 2.56.12.16 1.75 2.67 4.25 3.74.59.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.28z"/>
               </svg>
             </a>
-            <button onClick={handleLogout} className="text-orange-700 hover:text-[#E30613] transition-colors">
+            <button onClick={handleLogout} className="text-orange-700 hover:text-brand transition-colors">
               <FiLogOut className="text-2xl" />
             </button>
           </div>
@@ -199,7 +199,7 @@ const AdminHeader = () => {
       </header>
 
       {/* Mobile Header */}
-      <header className="fixed top-0 left-0 right-0 bg-[#001F5B] z-50 lg:hidden shadow-lg">
+      <header className="fixed top-0 left-0 right-0 bg-navy z-50 lg:hidden shadow-lg">
         <div className="flex items-center justify-between px-5 py-4">
           <NavLink to="/firstpage">
             <img src={exxonLogo} alt="EMRAN" className="h-12 rounded-full" />
@@ -226,7 +226,7 @@ const AdminHeader = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 bg-[#001F5B] z-50 pt-20 px-6 overflow-y-auto">
+        <div className="fixed inset-0 bg-navy z-50 pt-20 px-6 overflow-y-auto">
           <div className="absolute top-4 left-6 right-5 flex items-center justify-between">
             <button onClick={handleManualRefresh} disabled={isRefreshing}
               className="text-amber-500 hover:text-amber-400 disabled:opacity-50">
@@ -252,7 +252,7 @@ const AdminHeader = () => {
                     {section.items.map((item, i) => (
                       <NavLink key={i} to={item.path}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="block text-white hover:text-[#E30613] text-lg">
+                        className="block text-white hover:text-brand text-lg">
                         {item.label}
                       </NavLink>
                     ))}
@@ -283,7 +283,7 @@ const AdminHeader = () => {
       )}
 
       {/* Spacer */}
-      <div className="h-24 lg:h-28" />
+      <div className="h-16 lg:h-20" />
     </>
   );
 };

@@ -1,72 +1,137 @@
-@import url("https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,600;1,700;1,800;1,900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=Palanquin:wght@100;200;300;400;500;600;700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Palanquin:wght@100;200;300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-surface font-sans text-slate-700 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+
+  img {
+    @apply max-w-full;
+  }
+
+  ::selection {
+    background: rgba(227, 6, 19, 0.18);
+  }
+
+  /* Visible keyboard focus everywhere */
+  :focus-visible {
+    @apply outline-none ring-4 ring-brand/30;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
+/* ------------------------------------------------------------------ */
+/* Reusable components (use these instead of re-typing long class lists) */
+/* ------------------------------------------------------------------ */
 @layer components {
   .container {
     width: 100%;
     margin: 0 auto;
   }
 
-  /* .input {
-    @apply max-lg:w-full text-base leading-normal text-slate-gray  max-lg:p-5 outline-none  border max-lg:border-slate-gray max-lg:rounded-full;
-  } */
-  
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-base font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-base font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60 bg-brand text-white shadow-lg shadow-brand/25 hover:-translate-y-0.5 hover:bg-brand-dark active:translate-y-0;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-base font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60 bg-navy text-white shadow-lg shadow-navy/20 hover:-translate-y-0.5 hover:bg-navy-light active:translate-y-0;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-base font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60 border-2 border-white/70 text-white hover:bg-white hover:text-navy;
+  }
+  .btn-outline-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-base font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60 border-2 border-navy/80 text-navy hover:bg-navy hover:text-white;
+  }
+
+  /* Surfaces */
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-soft transition-shadow duration-300;
+  }
+  .card-hover {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift;
+  }
+  .card-glass {
+    @apply rounded-3xl border border-white/15 bg-white/10 backdrop-blur-lg;
+  }
+
+  /* Forms */
+  .input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-base text-slate-900 placeholder-slate-400 transition focus:border-navy focus:outline-none focus:ring-4 focus:ring-navy/10;
+  }
+  .label {
+    @apply mb-2 block text-sm font-semibold text-slate-700;
+  }
+
+  /* Page structure */
+  .page-dark {
+    @apply bg-gradient-to-br from-navy-dark via-navy to-navy-light text-white;
+  }
+  .section {
+    @apply mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24;
+  }
+  .eyebrow {
+    @apply inline-block text-xs font-bold uppercase tracking-[0.18em] text-brand;
+  }
+  .section-title {
+    @apply font-display text-3xl font-extrabold tracking-tight text-navy sm:text-4xl;
+  }
+  .section-lead {
+    @apply mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-slate-600;
+  }
 }
 
+/* ------------------------------------------------------------------ */
+/* Utilities kept from the original project (still used by pages)      */
+/* ------------------------------------------------------------------ */
 @layer utilities {
-  .padding {
-    @apply sm:px-16 px-8 sm:py-24 py-12;
-  }
-
-  .padding-x {
-    @apply sm:px-16 px-8;
-  }
-
-  .modal {
-    @apply max-lg:absolute top-0 left-0;
-  }
-
-  .padding-y {
-    @apply sm:py-24 py-12;
-  }
-
-  .padding-l {
-    @apply sm:pl-16 pl-8;
-  }
-
-  .padding-r {
-    @apply sm:pr-16 pr-8;
-  }
-
-  .padding-t {
-    @apply sm:pt-24 pt-12;
-  }
-
-  .padding-b {
-    @apply sm:pb-24 pb-12;
-  }
-
-  .wordwrap {
-    @apply max-lg:text-[1rem];
-  }
-
-  .info-text {
-    @apply font-montserrat text-slate-gray text-lg leading-7;
-  }
+  .padding { @apply sm:px-16 px-8 sm:py-24 py-12; }
+  .padding-x { @apply sm:px-16 px-8; }
+  .padding-y { @apply sm:py-24 py-12; }
+  .padding-l { @apply sm:pl-16 pl-8; }
+  .padding-r { @apply sm:pr-16 pr-8; }
+  .padding-t { @apply sm:pt-24 pt-12; }
+  .padding-b { @apply sm:pb-24 pb-12; }
+  .wordwrap { @apply max-lg:text-[1rem]; }
+  .info-text { @apply font-sans text-slate-gray text-lg leading-7; }
 }
-/* globals.css or App.css */
+
+/* ------------------------------------------------------------------ */
+/* Motion                                                              */
+/* ------------------------------------------------------------------ */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
@@ -75,14 +140,18 @@
   from { transform: translateY(100px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
-.animate-fadeIn { animation: fadeIn 1s ease-out; }
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn { animation: fadeIn 1s ease-out; opacity: 1; transform: translateY(0); }
 .animate-slideUp { animation: slideUp 0.6s ease-out; }
+.animate-fade-in-down { animation: fadeInDown 0.4s ease-out forwards; }
+
+/* Scroll-reveal: starts hidden, the page's IntersectionObserver adds .animate-fadeIn */
 .animate-on-scroll {
   opacity: 0;
-  transform: translateY(50px);
-  transition: all 1s ease-out;
-}
-.animate-fadeIn {
-  opacity: 1;
-  transform: translateY(0);
+  transform: translateY(40px);
+  transition: all 0.8s ease-out;
 }

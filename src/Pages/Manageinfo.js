@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { FiX, FiEdit, FiTrash2, FiLoader, FiImage} from 'react-icons/fi';
 import axios from "axios";
+import { notify } from '../Utils/notify';
 
 
 export const AllNotifications = () => {
@@ -26,9 +27,9 @@ export const AllNotifications = () => {
       // Remove from local state
       await setNotifications(prev => prev.filter(n => n._id !== id));
       await localStorage.setItem('notifications', JSON.stringify(notifications));
-      alert('Notification deleted successfully');
+      notify('Notification deleted successfully');
     } catch (err) {
-      alert('Failed to delete notification: ' + (err.response?.data?.message || err.message));
+      notify('Failed to delete notification: ' + (err.response?.data?.message || err.message));
       console.error(err);
     }
   };
@@ -44,7 +45,7 @@ export const AllNotifications = () => {
     e.preventDefault();
 
     if (!editItem.title.trim() || !editItem.content.trim()) {
-      alert('Title and content cannot be empty');
+      notify('Title and content cannot be empty');
       return;
     }
 
@@ -62,10 +63,10 @@ export const AllNotifications = () => {
         prev.map(n => (n._id === editItem._id ? res.data.updatedNotification || editItem : n))
       );
       await localStorage.setItem('notifications', JSON.stringify(notifications));
-      alert('Notification updated successfully');
+      notify('Notification updated successfully');
       setEditModalOpen(false);
     } catch (err) {
-      alert('Failed to update notification: ' + (err.response?.data?.message || err.message));
+      notify('Failed to update notification: ' + (err.response?.data?.message || err.message));
       console.error(err);
     }
   };
@@ -75,7 +76,7 @@ export const AllNotifications = () => {
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
-        <h1 className="text-4xl md:text-5xl font-extrabold text-[#001F5B] mb-12 text-center">
+        <h1 className="text-4xl md:text-5xl font-extrabold text-navy mb-12 text-center">
           All Notifications
         </h1>
 
@@ -90,7 +91,7 @@ export const AllNotifications = () => {
                 key={notif._id}
                 className="bg-white rounded-2xl shadow-xl p-8 hover:shadow-2xl transition border border-gray-200"
               >
-                <h2 className="text-2xl font-bold text-[#001F5B] mb-4">{notif.title}</h2>
+                <h2 className="text-2xl font-bold text-navy mb-4">{notif.title}</h2>
                 <p className="text-gray-700 mb-8 line-clamp-4">{notif.content}</p>
 
                 <div className="flex gap-6 justify-end">
@@ -119,10 +120,10 @@ export const AllNotifications = () => {
           <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center px-4">
             <div className="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-10 shadow-2xl">
               <div className="flex justify-between items-center mb-8">
-                <h2 className="text-3xl font-bold text-[#001F5B]">Edit Notification</h2>
+                <h2 className="text-3xl font-bold text-navy">Edit Notification</h2>
                 <button
                   onClick={() => setEditModalOpen(false)}
-                  className="text-3xl text-gray-600 hover:text-[#E30613] transition"
+                  className="text-3xl text-gray-600 hover:text-brand transition"
                 >
                   <FiX />
                 </button>
@@ -136,7 +137,7 @@ export const AllNotifications = () => {
                     type="text"
                     value={editItem.title || ''}
                     onChange={(e) => setEditItem({ ...editItem, title: e.target.value })}
-                    className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition"
+                    className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition"
                     placeholder="Enter notification title"
                     required
                   />
@@ -149,7 +150,7 @@ export const AllNotifications = () => {
                     value={editItem.content || ''}
                     onChange={(e) => setEditItem({ ...editItem, content: e.target.value })}
                     rows="6"
-                    className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition resize-none"
+                    className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition resize-none"
                     placeholder="Enter the notification message"
                     required
                   />
@@ -158,7 +159,7 @@ export const AllNotifications = () => {
                 {/* Submit Button */}
                 <button
                   type="submit"
-                  className="w-full py-5 bg-[#E30613] text-white font-bold rounded-xl hover:bg-[#c20511] transition shadow-lg"
+                  className="w-full py-5 bg-brand text-white font-bold rounded-xl hover:bg-brand-dark transition shadow-lg"
                 >
                   Update Notification
                 </button>
@@ -251,9 +252,9 @@ export const AllNewsevents = () => {
       const updated = newsevents.filter(n => n._id !== id);
       setNewsevents(updated);
       localStorage.setItem('newsevents', JSON.stringify(updated));
-      alert('News/Event deleted successfully');
+      notify('News/Event deleted successfully');
     } catch (err) {
-      alert('Failed to delete: ' + (err.response?.data?.message || err.message));
+      notify('Failed to delete: ' + (err.response?.data?.message || err.message));
       console.error(err);
     }
   };
@@ -279,7 +280,7 @@ export const AllNewsevents = () => {
     e.preventDefault();
 
     if (!editItem.title.trim() || !editItem.body.trim()) {
-      alert('Title and body cannot be empty');
+      notify('Title and body cannot be empty');
       return;
     }
 
@@ -310,10 +311,10 @@ export const AllNewsevents = () => {
       setNewsevents(updatedList);
       localStorage.setItem('newsevents', JSON.stringify(updatedList));
 
-      alert('News/Event updated successfully');
+      notify('News/Event updated successfully');
       setEditModalOpen(false);
     } catch (err) {
-      alert('Failed to update: ' + (err.response?.data?.message || err.message));
+      notify('Failed to update: ' + (err.response?.data?.message || err.message));
       console.error(err);
     } finally {
       setSaving(false);
@@ -323,7 +324,7 @@ export const AllNewsevents = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-2xl text-[#001F5B] animate-pulse flex items-center gap-3">
+        <div className="text-2xl text-navy animate-pulse flex items-center gap-3">
           <FiLoader className="animate-spin" /> Loading news/events...
         </div>
       </div>
@@ -333,7 +334,7 @@ export const AllNewsevents = () => {
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
-        <h1 className="text-4xl md:text-5xl font-extrabold text-[#001F5B] mb-12 text-center">
+        <h1 className="text-4xl md:text-5xl font-extrabold text-navy mb-12 text-center">
           All News & Events
         </h1>
 
@@ -373,7 +374,7 @@ export const AllNewsevents = () => {
                   )}
                   <div className="flex items-center gap-2 mb-3">
                     {event.category && (
-                      <span className="text-xs font-bold uppercase tracking-wide bg-[#001F5B]/10 text-[#001F5B] px-3 py-1 rounded-full">
+                      <span className="text-xs font-bold uppercase tracking-wide bg-navy/10 text-navy px-3 py-1 rounded-full">
                         {event.category}
                       </span>
                     )}
@@ -383,7 +384,7 @@ export const AllNewsevents = () => {
                       </span>
                     )}
                   </div>
-                  <h2 className="text-2xl font-bold text-[#001F5B] mb-4">{event.title}</h2>
+                  <h2 className="text-2xl font-bold text-navy mb-4">{event.title}</h2>
                   <p className="text-gray-700 mb-8 line-clamp-4">{event.body}</p>
 
                   <div className="flex gap-6 justify-end">
@@ -413,10 +414,10 @@ export const AllNewsevents = () => {
           <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center px-4">
             <div className="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-10 shadow-2xl">
               <div className="flex justify-between items-center mb-8">
-                <h2 className="text-3xl font-bold text-[#001F5B]">Edit News/Event</h2>
+                <h2 className="text-3xl font-bold text-navy">Edit News/Event</h2>
                 <button
                   onClick={() => setEditModalOpen(false)}
-                  className="text-3xl text-gray-600 hover:text-[#E30613] transition"
+                  className="text-3xl text-gray-600 hover:text-brand transition"
                 >
                   <FiX />
                 </button>
@@ -429,7 +430,7 @@ export const AllNewsevents = () => {
                   <select
                     value={editItem.category}
                     onChange={(e) => setEditItem({ ...editItem, category: e.target.value })}
-                    className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition bg-white"
+                    className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition bg-white"
                   >
                     {CATEGORY_OPTIONS.map(opt => (
                       <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -444,7 +445,7 @@ export const AllNewsevents = () => {
                     type="text"
                     value={editItem.title || ''}
                     onChange={(e) => setEditItem({ ...editItem, title: e.target.value })}
-                    className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition"
+                    className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition"
                     placeholder="Enter title"
                     required
                   />
@@ -457,7 +458,7 @@ export const AllNewsevents = () => {
                     value={editItem.body || ''}
                     onChange={(e) => setEditItem({ ...editItem, body: e.target.value })}
                     rows="6"
-                    className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition resize-none"
+                    className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition resize-none"
                     placeholder="Enter full content"
                     required
                   />
@@ -470,7 +471,7 @@ export const AllNewsevents = () => {
                     type="date"
                     value={editItem.eventDate}
                     onChange={(e) => setEditItem({ ...editItem, eventDate: e.target.value })}
-                    className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition"
+                    className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition"
                   />
                 </div>
 
@@ -503,7 +504,7 @@ export const AllNewsevents = () => {
                     accept="image/*"
                     multiple
                     onChange={handleImagePick}
-                    className="w-full px-4 py-4 border border-gray-300 rounded-xl file:mr-6 file:py-3 file:px-8 file:rounded-full file:border-0 file:bg-[#E30613]/10 file:text-[#E30613] file:font-medium hover:file:bg-[#E30613]/20 transition"
+                    className="w-full px-4 py-4 border border-gray-300 rounded-xl file:mr-6 file:py-3 file:px-8 file:rounded-full file:border-0 file:bg-brand/10 file:text-brand file:font-medium hover:file:bg-brand/20 transition"
                   />
                   <p className="text-xs text-gray-400 mt-2">
                     Selecting new images replaces the entire gallery above — it doesn't add to it. Leave empty to keep the current images.
@@ -519,7 +520,7 @@ export const AllNewsevents = () => {
                   type="submit"
                   disabled={saving}
                   className={`w-full py-5 rounded-xl text-white font-bold text-xl transition flex items-center justify-center gap-3 ${
-                    saving ? 'bg-gray-500 cursor-not-allowed' : 'bg-[#E30613] hover:bg-[#c20511]'
+                    saving ? 'bg-gray-500 cursor-not-allowed' : 'bg-brand hover:bg-brand-dark'
                   }`}
                 >
                   {saving ? <><FiLoader className="animate-spin" /> Updating...</> : 'Update News/Event'}
@@ -564,9 +565,9 @@ const allAlerts= JSON.parse(localStorage.getItem("alerts"))
       // Remove from local state
       setAlerts(prev => prev.filter(a => a._id !== id));
       await localStorage.setItem('alerts', JSON.stringify(alerts));
-      alert('Alert deleted successfully');
+      notify('Alert deleted successfully');
     } catch (err) {
-      alert('Failed to delete alert: ' + (err.response?.data?.message || err.message));
+      notify('Failed to delete alert: ' + (err.response?.data?.message || err.message));
       console.error(err);
     }
   };
@@ -582,7 +583,7 @@ const allAlerts= JSON.parse(localStorage.getItem("alerts"))
     e.preventDefault();
 
     if (!editItem.title.trim() || !editItem.content.trim()) {
-      alert('Title and content cannot be empty');
+      notify('Title and content cannot be empty');
       return;
     }
 
@@ -600,10 +601,10 @@ const allAlerts= JSON.parse(localStorage.getItem("alerts"))
         prev.map(a => (a._id === editItem._id ? res.data.updatedAlert || editItem : a))
       );
       await localStorage.setItem('alerts', JSON.stringify(alerts));
-      alert('Alert updated successfully');
+      notify('Alert updated successfully');
       setEditModalOpen(false);
     } catch (err) {
-      alert('Failed to update alert: ' + (err.response?.data?.message || err.message));
+      notify('Failed to update alert: ' + (err.response?.data?.message || err.message));
       console.error(err);
     }
   };
@@ -612,7 +613,7 @@ const allAlerts= JSON.parse(localStorage.getItem("alerts"))
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
-        <h1 className="text-4xl md:text-5xl font-extrabold text-[#001F5B] mb-12 text-center">
+        <h1 className="text-4xl md:text-5xl font-extrabold text-navy mb-12 text-center">
           All Alerts
         </h1>
 
@@ -627,7 +628,7 @@ const allAlerts= JSON.parse(localStorage.getItem("alerts"))
                 key={alert._id}
                 className="bg-white rounded-2xl shadow-xl p-8 hover:shadow-2xl transition border border-gray-200"
               >
-                <h2 className="text-2xl font-bold text-[#001F5B] mb-4">{alert.title}</h2>
+                <h2 className="text-2xl font-bold text-navy mb-4">{alert.title}</h2>
                 <p className="text-gray-700 mb-8 line-clamp-4">{alert.content}</p>
 
                 <div className="flex gap-6 justify-end">
@@ -656,10 +657,10 @@ const allAlerts= JSON.parse(localStorage.getItem("alerts"))
           <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center px-4">
             <div className="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-10 shadow-2xl">
               <div className="flex justify-between items-center mb-8">
-                <h2 className="text-3xl font-bold text-[#001F5B]">Edit Alert</h2>
+                <h2 className="text-3xl font-bold text-navy">Edit Alert</h2>
                 <button
                   onClick={() => setEditModalOpen(false)}
-                  className="text-3xl text-gray-600 hover:text-[#E30613] transition"
+                  className="text-3xl text-gray-600 hover:text-brand transition"
                 >
                   <FiX />
                 </button>
@@ -673,7 +674,7 @@ const allAlerts= JSON.parse(localStorage.getItem("alerts"))
                     type="text"
                     value={editItem.title || ''}
                     onChange={(e) => setEditItem({ ...editItem, title: e.target.value })}
-                    className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition"
+                    className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition"
                     placeholder="Enter alert title"
                     required
                   />
@@ -686,7 +687,7 @@ const allAlerts= JSON.parse(localStorage.getItem("alerts"))
                     value={editItem.content || ''}
                     onChange={(e) => setEditItem({ ...editItem, content: e.target.value })}
                     rows="6"
-                    className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition resize-none"
+                    className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition resize-none"
                     placeholder="Enter the alert message"
                     required
                   />
@@ -695,7 +696,7 @@ const allAlerts= JSON.parse(localStorage.getItem("alerts"))
                 {/* Submit */}
                 <button
                   type="submit"
-                  className="w-full py-5 bg-[#E30613] text-white font-bold rounded-xl hover:bg-[#c20511] transition shadow-lg"
+                  className="w-full py-5 bg-brand text-white font-bold rounded-xl hover:bg-brand-dark transition shadow-lg"
                 >
                   Update Alert
                 </button>
