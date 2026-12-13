@@ -41,7 +41,6 @@ const AdminHome = () => {
       links: [
         ['All Users', '/users'],
         ['Find a User', '/finduser'],
-        ['Dues Status', '/sortdues'],
         ['Admin Activity Logs', '/admin-activity'],
         ['Data Query', '/data-query'],
         ['Birthdays', '/birthdays'],

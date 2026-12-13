@@ -10,7 +10,7 @@ import NewsEvents from './Pages/NewsEvents';
 import Notifications from './Pages/Notifications';
 import { CreateAlert, CreateNewsevent, CreateNotification, CreateElection, AdminManageCandidates } from './Pages/Createinfo';
 import { AllAlerts, AllNewsevents, AllNotifications } from './Pages/Manageinfo';
-import { AllUsers, FindUser, UserEdit, DuesStatus } from './Pages/User';
+import { AllUsers, FindUser, UserEdit } from './Pages/User';
 import Firstpage from './Pages/Firstpage';
 import AdminActivityLogs from './Pages/AdminActivityLogs';
 import DataQuery from './Pages/DataQuery';
@@ -35,7 +35,6 @@ function App() {
         <Route path="/alerts/:id" element={<CreateAlert />} />
         <Route path="/users" element={<AllUsers />} />
         <Route path="/finduser" element={<FindUser />} />
-        <Route path="/sortdues" element={<DuesStatus />} />
         <Route path="/useredit/:id" element={<UserEdit />} />
         <Route path="/allalerts" element={<AllAlerts />} />
         <Route path="/notifications/:id" element={<CreateNotification />} />
