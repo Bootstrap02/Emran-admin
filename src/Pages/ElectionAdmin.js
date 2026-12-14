@@ -372,8 +372,17 @@ const ElectionCard = ({ election: initElection, onDeleted }) => {
           <div className="mt-5 space-y-5">
             {election.positions.map((pos, pi) => (
               <div key={pi}>
-                <h4 className="text-sm font-bold text-navy uppercase tracking-wide mb-3 flex items-center gap-2">
+                <h4 className="text-sm font-bold text-navy uppercase tracking-wide mb-3 flex items-center gap-2 flex-wrap">
                   <FiBarChart2 /> {pos.title}
+                  {(() => {
+                    // Every position is tallied on its own. Show its total so it is obvious a position IS being counted.
+                    const posVotes = pos.candidates.reduce((s, x) => s + (x.voteCount || 0), 0);
+                    return (
+                      <span className={`normal-case tracking-normal text-xs font-semibold px-2 py-0.5 rounded-full ${posVotes > 0 ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
+                        {posVotes > 0 ? `${posVotes} vote${posVotes === 1 ? '' : 's'} cast` : 'No votes yet'}
+                      </span>
+                    );
+                  })()}
                 </h4>
                 <div className="space-y-2">
                   {[...pos.candidates]
